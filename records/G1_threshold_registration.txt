@@ -1,0 +1,53 @@
+records/G1_threshold_registration.txt (written 2026-09-15; review minor 8 / Q4; Step 3)
+
+QUESTION: where were the G1 thresholds (premium >= +0.08, blind <= 0.25) fixed, and is any rationale,
+pilot value, or power calculation behind them recorded?
+
+1. The registration (the only document that SETS the thresholds)
+   PREREG_R1B.md:22-26 (verbatim):
+     ## Gates (numeric, fixed now)
+     G1 regime validity (oracle study, no learning): oracle minus blind-heuristic
+        surge_cr >= +0.08 AND blind surge_cr <= 0.25. ONE design iteration permitted on
+        failure (levers, pre-listed: GAP in [22,30]; R_HERALD <= 0.7; a third event).
+        Hard stop after — no further shaping.
+   Registration date: PREREG_R1B.md:2 "Registered 2026-08-08, BEFORE the oracle gate measurement and
+   before any learning." File modification time 2026-08-09 00:01:10 +08:00 (3.2 s after env.py, which
+   carries the R1b constants at env.py:39). All pre-registration files entered git in the single
+   initial commit b547238 (2026-08-19), so git cannot independently date them; the mtimes are the only
+   pre-commit evidence.
+
+2. Restatements (all later, all quoting PREREG_R1B.md; none adds a rationale)
+   PREREG_ERRATUM.md:24-26   "The registered G1 gate fixed thresholds (premium >= +0.08; blind <= 0.25)
+                             but not the world construction, and the design-phase measurement was never archived."
+   G1_RECORD.md:3            "Gate as registered (PREREG_R1B.md): oracle - blind surge_cr >= +0.08 AND blind surge_cr <= 0.25."
+   G1_RECORD.json:4          "gate_registered": "oracle-blind surge_cr >= +0.08 AND blind surge_cr <= 0.25"
+   oracle_gate.py:44,57      the same string; executable form g1 = (prem >= 0.08) and (bs <= 0.25)
+   AUDIT_FINDINGS.md:180-181, 194-195, 665-666; PROVENANCE.md:63-66; README.md:121-124.
+
+3. Rationale, pilot value, or power calculation behind 0.08 and 0.25
+   JUDGMENT VALUES, NO RATIONALE RECORDED.
+   No sentence in any repository file explains why +0.08 or 0.25 were chosen. The three nearest items,
+   none of which qualifies as a recorded motivation:
+   (a) PREREGISTRATION_PHASE_B.md:30-31 (same day, earlier) gives reference anchors for the R1 regime,
+       not R1b: "blind heuristic surge_cr = 0.221, oracle (two-reinforcement) surge_cr = 0.333,
+       headroom = +0.113" (the audit is explicit that these are R1 values: AUDIT_FINDINGS.md:207-209).
+       No document links these anchors to the R1b thresholds.
+   (b) The R1b design-phase measurement was never archived (PREREG_ERRATUM.md:25-26), so no pilot value
+       for R1b precedes the thresholds in the record.
+   (c) The only power / minimum-detectable-effect analysis is post hoc: AUDIT_FINDINGS.md:661-662
+       "M30. No statistical power / minimum-detectable-effect analysis exists anywhere - computed here"
+       (audit dated 2026-08-11, computed from the campaign results).
+   Files searched for a rationale (keywords rationale / justif / motivat / power / MDE / pilot / chosen /
+   conservative / arbitrar / judg and the numbers themselves): all root *.md (17), G1_RECORD.json,
+   results/G1_RECORD.json, archive/** (README_PATCH6.md, README_PHASE_B.md, PATCH_NOTES.md,
+   patchers/README.md, patchers/*.py), oracle_gate.py, heuristic.py, env.py, tests.py, paper/main.tex,
+   paper_casdc/**, paper_inputs/DRAFT_v2_audit_corrected.md, submission/**, tpa_step1_bundle/**.
+
+4. Were the thresholds ever changed by an amendment?  No.
+   PREREG_AMENDMENT_1.md:15-16 "Endpoints, gates, hypotheses, seeds, statistics unchanged";
+   PREREG_AMENDMENT_2.md:19-20 "Endpoints, gates, hypotheses, seeds, and statistics are unchanged";
+   PREREG_ERRATUM.md:2-3 "the original dated documents are NEVER edited" and :24 (thresholds held fixed;
+   only the world construction was resolved, by measurement, in G1_RECORD). The one permitted design
+   iteration (PREREG_R1B.md:24-26) lists GAP, R_HERALD and a third event as levers, never the thresholds;
+   no document records whether that iteration was used (released values GAP=30, R_HERALD=0.55 at env.py:39
+   lie inside the pre-listed ranges).

@@ -1,0 +1,204 @@
+records/R1b_repaired_SLG_record.txt  (written 2026-09-15T19:29:32; review M1 / Q1; Step 8; post hoc, Amendment 2 of the review-response series)
+Pre-specification: amendments/AMENDMENT_2_repaired_retention.md (committed before the runs). Configuration SLG_rep via ext_repaired.py;
+repair applied by configuration only: T_G=6 (stock 25), rho_G=0.3 (stock 0.3), theta_p=0.35 (stock 0.35); the Stage-1 calibration that
+selected rho_G and theta_p is in records/R1b_repaired_SLG_probes.txt. Frozen files unmodified.
+
+  training wall-clock (SLG_rep, 10 seeds, P3, 1000 episodes): 10 runs, 3 concurrent; start 2026-09-15T13:12:30, end 2026-09-15T19:28:54; total 22584 s (6.27 h); per-run wall min/median/max 4361/4743/7809 s; failures: none
+  hardware/software: 13th Gen Intel Core i9-13900HX (24 cores / 32 threads), 63.8 GB RAM, NVIDIA GeForce RTX 4080 Laptop GPU 12 GB (driver 596.08), Windows 11 Home 10.0.26200, Python 3.12.10, torch 2.13.0+cu126 (CUDA), numpy 2.5.0, scipy 1.18.0
+
+Comparison arms: frozen SLG and none checkpoints copied into ext_rep/ckpt (SHA-256 verified against the Step-1 inventory):
+  copied ckpt/SLG_0_tableVR1b_best.pt -> ext_rep\ckpt\SLG_0_tableVR1b_best.pt  sha256=186e90d894213781...  verified
+  copied ckpt/SLG_1_tableVR1b_best.pt -> ext_rep\ckpt\SLG_1_tableVR1b_best.pt  sha256=eb6c9b20f41488a8...  verified
+  copied ckpt/SLG_2_tableVR1b_best.pt -> ext_rep\ckpt\SLG_2_tableVR1b_best.pt  sha256=abd4646af8ba875e...  verified
+  copied ckpt/SLG_3_tableVR1b_best.pt -> ext_rep\ckpt\SLG_3_tableVR1b_best.pt  sha256=6ecc19028f37b176...  verified
+  copied ckpt/SLG_4_tableVR1b_best.pt -> ext_rep\ckpt\SLG_4_tableVR1b_best.pt  sha256=afe39cc0734427ef...  verified
+  copied ckpt/SLG_5_tableVR1b_best.pt -> ext_rep\ckpt\SLG_5_tableVR1b_best.pt  sha256=cca50b833f44349b...  verified
+  copied ckpt/SLG_6_tableVR1b_best.pt -> ext_rep\ckpt\SLG_6_tableVR1b_best.pt  sha256=8059073f636f4a0a...  verified
+  copied ckpt/SLG_7_tableVR1b_best.pt -> ext_rep\ckpt\SLG_7_tableVR1b_best.pt  sha256=2dce07a880dc5388...  verified
+  copied ckpt/SLG_8_tableVR1b_best.pt -> ext_rep\ckpt\SLG_8_tableVR1b_best.pt  sha256=45257c0e3ce8f63b...  verified
+  copied ckpt/SLG_9_tableVR1b_best.pt -> ext_rep\ckpt\SLG_9_tableVR1b_best.pt  sha256=c5c095d51bdbdf37...  verified
+  copied ckpt/none_0_tableVR1b_best.pt -> ext_rep\ckpt\none_0_tableVR1b_best.pt  sha256=f2aa8e01b1b531d8...  verified
+  copied ckpt/none_1_tableVR1b_best.pt -> ext_rep\ckpt\none_1_tableVR1b_best.pt  sha256=f8db3c5041fa617c...  verified
+  copied ckpt/none_2_tableVR1b_best.pt -> ext_rep\ckpt\none_2_tableVR1b_best.pt  sha256=a990c62aa4e8d57d...  verified
+  copied ckpt/none_3_tableVR1b_best.pt -> ext_rep\ckpt\none_3_tableVR1b_best.pt  sha256=e66adac502355556...  verified
+  copied ckpt/none_4_tableVR1b_best.pt -> ext_rep\ckpt\none_4_tableVR1b_best.pt  sha256=fa41ee316db1da6b...  verified
+  copied ckpt/none_5_tableVR1b_best.pt -> ext_rep\ckpt\none_5_tableVR1b_best.pt  sha256=e1703b8355b25ac3...  verified
+  copied ckpt/none_6_tableVR1b_best.pt -> ext_rep\ckpt\none_6_tableVR1b_best.pt  sha256=01ecb3caad2e61d2...  verified
+  copied ckpt/none_7_tableVR1b_best.pt -> ext_rep\ckpt\none_7_tableVR1b_best.pt  sha256=f36fa4d0fe2ec666...  verified
+  copied ckpt/none_8_tableVR1b_best.pt -> ext_rep\ckpt\none_8_tableVR1b_best.pt  sha256=58dd78f1052ff80b...  verified
+  copied ckpt/none_9_tableVR1b_best.pt -> ext_rep\ckpt\none_9_tableVR1b_best.pt  sha256=70ace5e049ea81cf...  verified
+
+EVALUATION (deterministic): C:\Users\book\AppData\Local\Programs\Python\Python312\python.exe ext_repaired.py evaluate --configs SLG_rep,SLG,none --rep_TG 6 --rep_rho 0.3 --rep_theta 0.35 --scale tableV --regime R1b --seeds 10 --scored 3 --ckpt_dir ext_rep/ckpt   [wall 2956 s; raw output in ext_rep/eval_deterministic.txt]
+EVALUATION (stochastic): C:\Users\book\AppData\Local\Programs\Python\Python312\python.exe ext_repaired.py evaluate --configs SLG_rep,SLG,none --rep_TG 6 --rep_rho 0.3 --rep_theta 0.35 --scale tableV --regime R1b --seeds 10 --scored 3 --ckpt_dir ext_rep/ckpt --stochastic   [wall 46487 s; raw output in ext_rep/eval_stochastic.txt]
+Heuristic on the same worlds (deterministic): cr=0.5358 surge_cr=0.2571; scoring-suite gate values (G1_RECORD.json): blind 0.2571, oracle 0.2988, premium 0.0417
+
+=== RAW EVALUATOR OUTPUT, DETERMINISTIC mode ===
+policy evaluation mode: GREEDY (argmax)
+heur (deterministic, 10 eval worlds): cr=0.5358 surge_cr=0.2571
+[ext_repaired] repaired memory active: tiers='SLG' d=19 K=9 T_G=6 rho_G=0.3 theta_p=0.35 (stock T_G=25 rho_G=0.3 theta_p=0.35)
+  SLG_rep seed0: greedy cr=0.5354 surge_cr=0.2037
+  SLG_rep seed1: greedy cr=0.5140 surge_cr=0.1656
+  SLG_rep seed2: greedy cr=0.5146 surge_cr=0.2061
+  SLG_rep seed3: greedy cr=0.4918 surge_cr=0.2191
+  SLG_rep seed4: greedy cr=0.5264 surge_cr=0.1872
+  SLG_rep seed5: greedy cr=0.5403 surge_cr=0.1956
+  SLG_rep seed6: greedy cr=0.5476 surge_cr=0.1905
+  SLG_rep seed7: greedy cr=0.5277 surge_cr=0.2001
+  SLG_rep seed8: greedy cr=0.4756 surge_cr=0.2181
+  SLG_rep seed9: greedy cr=0.5179 surge_cr=0.2054
+  SLG seed0: greedy cr=0.5330 surge_cr=0.1876
+  SLG seed1: greedy cr=0.5092 surge_cr=0.1939
+  SLG seed2: greedy cr=0.5362 surge_cr=0.2132
+  SLG seed3: greedy cr=0.4975 surge_cr=0.2080
+  SLG seed4: greedy cr=0.5215 surge_cr=0.2016
+  SLG seed5: greedy cr=0.5553 surge_cr=0.2170
+  SLG seed6: greedy cr=0.4818 surge_cr=0.1745
+  SLG seed7: greedy cr=0.5306 surge_cr=0.1978
+  SLG seed8: greedy cr=0.5232 surge_cr=0.1916
+  SLG seed9: greedy cr=0.5237 surge_cr=0.1989
+  none seed0: greedy cr=0.5730 surge_cr=0.1915
+  none seed1: greedy cr=0.5251 surge_cr=0.1992
+  none seed2: greedy cr=0.4943 surge_cr=0.2151
+  none seed3: greedy cr=0.4989 surge_cr=0.2108
+  none seed4: greedy cr=0.5067 surge_cr=0.2261
+  none seed5: greedy cr=0.4882 surge_cr=0.1964
+  none seed6: greedy cr=0.5206 surge_cr=0.1982
+  none seed7: greedy cr=0.5515 surge_cr=0.1947
+  none seed8: greedy cr=0.4909 surge_cr=0.2065
+  none seed9: greedy cr=0.5246 surge_cr=0.2054
+
+config   n    greedy mean   95%CI      vs heur (Welch)
+SLG_rep  10   0.5191      ±0.0157   t=-0.87 p=0.4045   surge_cr=0.1991
+SLG      10   0.5212      ±0.0148   t=-0.76 p=0.4608   surge_cr=0.1984
+none     10   0.5174      ±0.0198   t=-0.92 p=0.3734   surge_cr=0.2044
+-- paired by training seed vs SLG (greedy) --
+SLG vs SLG_rep : n=10 cr diff=+0.0021 (p=0.8244)  surge diff=-0.0007 (p=0.8992)
+SLG vs none    : n=10 cr diff=+0.0038 (p=0.7389)  surge diff=-0.0060 (p=0.1852)
+[ext_repaired] evaluation done: 110 memories constructed under the repair (T_G=6 rho_G=0.3 theta_p=0.35); stock arms used the stock memory
+
+=== RAW EVALUATOR OUTPUT, STOCHASTIC mode ===
+policy evaluation mode: STOCHASTIC (operating mode)
+heur (deterministic, 10 eval worlds): cr=0.5358 surge_cr=0.2571
+[ext_repaired] repaired memory active: tiers='SLG' d=19 K=9 T_G=6 rho_G=0.3 theta_p=0.35 (stock T_G=25 rho_G=0.3 theta_p=0.35)
+  SLG_rep seed0: greedy cr=0.5207 surge_cr=0.2192
+  SLG_rep seed1: greedy cr=0.5036 surge_cr=0.1961
+  SLG_rep seed2: greedy cr=0.4941 surge_cr=0.2237
+  SLG_rep seed3: greedy cr=0.4826 surge_cr=0.2322
+  SLG_rep seed4: greedy cr=0.5137 surge_cr=0.2162
+  SLG_rep seed5: greedy cr=0.5254 surge_cr=0.2197
+  SLG_rep seed6: greedy cr=0.5287 surge_cr=0.2129
+  SLG_rep seed7: greedy cr=0.5109 surge_cr=0.2187
+  SLG_rep seed8: greedy cr=0.4638 surge_cr=0.2267
+  SLG_rep seed9: greedy cr=0.5003 surge_cr=0.2304
+  SLG seed0: greedy cr=0.5239 surge_cr=0.2105
+  SLG seed1: greedy cr=0.4976 surge_cr=0.2221
+  SLG seed2: greedy cr=0.5130 surge_cr=0.2240
+  SLG seed3: greedy cr=0.4801 surge_cr=0.2235
+  SLG seed4: greedy cr=0.5074 surge_cr=0.2203
+  SLG seed5: greedy cr=0.5314 surge_cr=0.2228
+  SLG seed6: greedy cr=0.4663 surge_cr=0.1905
+  SLG seed7: greedy cr=0.5126 surge_cr=0.2163
+  SLG seed8: greedy cr=0.5012 surge_cr=0.2101
+  SLG seed9: greedy cr=0.5045 surge_cr=0.2213
+  none seed0: greedy cr=0.5489 surge_cr=0.2233
+  none seed1: greedy cr=0.5100 surge_cr=0.2216
+  none seed2: greedy cr=0.4763 surge_cr=0.2185
+  none seed3: greedy cr=0.4875 surge_cr=0.2403
+  none seed4: greedy cr=0.4999 surge_cr=0.2389
+  none seed5: greedy cr=0.4800 surge_cr=0.2220
+  none seed6: greedy cr=0.5018 surge_cr=0.2190
+  none seed7: greedy cr=0.5285 surge_cr=0.2174
+  none seed8: greedy cr=0.4699 surge_cr=0.2200
+  none seed9: greedy cr=0.5039 surge_cr=0.2269
+
+config   n    greedy mean   95%CI      vs heur (Welch)
+SLG_rep  10   0.5044      ±0.0144   t=-1.65 p=0.1274   surge_cr=0.2196
+SLG      10   0.5038      ±0.0138   t=-1.68 p=0.1201   surge_cr=0.2161
+none     10   0.5007      ±0.0174   t=-1.80 p=0.0973   surge_cr=0.2248
+-- paired by training seed vs SLG (greedy) --
+SLG vs SLG_rep : n=10 cr diff=-0.0006 (p=0.9446)  surge diff=-0.0034 (p=0.4347)
+SLG vs none    : n=10 cr diff=+0.0031 (p=0.7347)  surge diff=-0.0087 (p=0.0298)
+[ext_repaired] evaluation done: 110 memories constructed under the repair (T_G=6 rho_G=0.3 theta_p=0.35); stock arms used the stock memory
+
+=== REGRESSION CHECK: re-scored frozen arms vs the frozen records ===
+  regression check, SLG (deterministic) vs R1b_confirmatory_greedy_record.txt L33-L42:
+    seed0: new cr=0.5330 surge=0.1876 | record cr=0.5330 surge=0.1876 | max|diff|=0.0000
+    seed1: new cr=0.5092 surge=0.1939 | record cr=0.5092 surge=0.1939 | max|diff|=0.0000
+    seed2: new cr=0.5362 surge=0.2132 | record cr=0.5362 surge=0.2132 | max|diff|=0.0000
+    seed3: new cr=0.4975 surge=0.2080 | record cr=0.4975 surge=0.2080 | max|diff|=0.0000
+    seed4: new cr=0.5215 surge=0.2016 | record cr=0.5215 surge=0.2016 | max|diff|=0.0000
+    seed5: new cr=0.5553 surge=0.2170 | record cr=0.5553 surge=0.2170 | max|diff|=0.0000
+    seed6: new cr=0.4818 surge=0.1745 | record cr=0.4818 surge=0.1745 | max|diff|=0.0000
+    seed7: new cr=0.5306 surge=0.1978 | record cr=0.5306 surge=0.1978 | max|diff|=0.0000
+    seed8: new cr=0.5232 surge=0.1916 | record cr=0.5232 surge=0.1916 | max|diff|=0.0000
+    seed9: new cr=0.5237 surge=0.1989 | record cr=0.5237 surge=0.1989 | max|diff|=0.0000
+    -> largest absolute difference over the 10 seeds: 0.0000 (identical at 4 decimals)
+  regression check, none (deterministic) vs R1b_confirmatory_greedy_record.txt L3-L12:
+    seed0: new cr=0.5730 surge=0.1915 | record cr=0.5730 surge=0.1915 | max|diff|=0.0000
+    seed1: new cr=0.5251 surge=0.1992 | record cr=0.5251 surge=0.1992 | max|diff|=0.0000
+    seed2: new cr=0.4943 surge=0.2151 | record cr=0.4943 surge=0.2151 | max|diff|=0.0000
+    seed3: new cr=0.4989 surge=0.2108 | record cr=0.4989 surge=0.2108 | max|diff|=0.0000
+    seed4: new cr=0.5067 surge=0.2261 | record cr=0.5067 surge=0.2261 | max|diff|=0.0000
+    seed5: new cr=0.4882 surge=0.1964 | record cr=0.4882 surge=0.1964 | max|diff|=0.0000
+    seed6: new cr=0.5206 surge=0.1982 | record cr=0.5206 surge=0.1982 | max|diff|=0.0000
+    seed7: new cr=0.5515 surge=0.1947 | record cr=0.5515 surge=0.1947 | max|diff|=0.0000
+    seed8: new cr=0.4909 surge=0.2065 | record cr=0.4909 surge=0.2065 | max|diff|=0.0000
+    seed9: new cr=0.5246 surge=0.2054 | record cr=0.5246 surge=0.2054 | max|diff|=0.0000
+    -> largest absolute difference over the 10 seeds: 0.0000 (identical at 4 decimals)
+  regression check, SLG (stochastic) vs R1b_confirmatory_record.utf8.txt L33-L42:
+    seed0: new cr=0.5239 surge=0.2105 | record cr=0.5239 surge=0.2105 | max|diff|=0.0000
+    seed1: new cr=0.4976 surge=0.2221 | record cr=0.4976 surge=0.2221 | max|diff|=0.0000
+    seed2: new cr=0.5130 surge=0.2240 | record cr=0.5130 surge=0.2240 | max|diff|=0.0000
+    seed3: new cr=0.4801 surge=0.2235 | record cr=0.4801 surge=0.2235 | max|diff|=0.0000
+    seed4: new cr=0.5074 surge=0.2203 | record cr=0.5074 surge=0.2203 | max|diff|=0.0000
+    seed5: new cr=0.5314 surge=0.2228 | record cr=0.5314 surge=0.2228 | max|diff|=0.0000
+    seed6: new cr=0.4663 surge=0.1905 | record cr=0.4663 surge=0.1905 | max|diff|=0.0000
+    seed7: new cr=0.5126 surge=0.2163 | record cr=0.5126 surge=0.2163 | max|diff|=0.0000
+    seed8: new cr=0.5012 surge=0.2101 | record cr=0.5012 surge=0.2101 | max|diff|=0.0000
+    seed9: new cr=0.5045 surge=0.2213 | record cr=0.5045 surge=0.2213 | max|diff|=0.0000
+    -> largest absolute difference over the 10 seeds: 0.0000 (identical at 4 decimals)
+  regression check, none (stochastic) vs R1b_confirmatory_record.utf8.txt L3-L12:
+    seed0: new cr=0.5489 surge=0.2233 | record cr=0.5489 surge=0.2233 | max|diff|=0.0000
+    seed1: new cr=0.5100 surge=0.2216 | record cr=0.5100 surge=0.2216 | max|diff|=0.0000
+    seed2: new cr=0.4763 surge=0.2185 | record cr=0.4763 surge=0.2185 | max|diff|=0.0000
+    seed3: new cr=0.4875 surge=0.2403 | record cr=0.4875 surge=0.2403 | max|diff|=0.0000
+    seed4: new cr=0.4999 surge=0.2389 | record cr=0.4999 surge=0.2389 | max|diff|=0.0000
+    seed5: new cr=0.4800 surge=0.2220 | record cr=0.4800 surge=0.2220 | max|diff|=0.0000
+    seed6: new cr=0.5018 surge=0.2190 | record cr=0.5018 surge=0.2190 | max|diff|=0.0000
+    seed7: new cr=0.5285 surge=0.2174 | record cr=0.5285 surge=0.2174 | max|diff|=0.0000
+    seed8: new cr=0.4699 surge=0.2200 | record cr=0.4699 surge=0.2200 | max|diff|=0.0000
+    seed9: new cr=0.5039 surge=0.2269 | record cr=0.5039 surge=0.2269 | max|diff|=0.0000
+    -> largest absolute difference over the 10 seeds: 0.0000 (identical at 4 decimals)
+
+=== ANALYSIS 1: per arm and mode (10 seeds; 95% CI = t(0.975,9) SD/sqrt(10); one-sample t vs the heuristic on the same suite) ===
+  [deterministic]
+  arm       n  overall mean [95% CI]           urgent mean [95% CI]            1-sample t vs heur overall: t, p   | vs heur urgent: t, p
+  SLG_rep   10 0.5191 [0.5034, 0.5348]   0.1991 [0.1879, 0.2104]   t=-2.40, p=4.0e-02   | t=-11.67, p=9.8e-07
+  SLG       10 0.5212 [0.5063, 0.5361]   0.1984 [0.1894, 0.2074]   t=-2.22, p=5.3e-02   | t=-14.76, p=1.3e-07
+  none      10 0.5174 [0.4975, 0.5372]   0.2044 [0.1968, 0.2120]   t=-2.10, p=6.5e-02   | t=-15.64, p=7.8e-08
+  [stochastic]
+  arm       n  overall mean [95% CI]           urgent mean [95% CI]            1-sample t vs heur overall: t, p   | vs heur urgent: t, p
+  SLG_rep   10 0.5044 [0.4899, 0.5188]   0.2196 [0.2122, 0.2269]   t=-4.92, p=8.3e-04   | t=-11.53, p=1.1e-06
+  SLG       10 0.5038 [0.4900, 0.5176]   0.2161 [0.2087, 0.2235]   t=-5.24, p=5.3e-04   | t=-12.51, p=5.4e-07
+  none      10 0.5007 [0.4832, 0.5181]   0.2248 [0.2189, 0.2307]   t=-4.56, p=1.4e-03   | t=-12.36, p=6.0e-07
+
+=== ANALYSIS 2 (H2b): captured fraction of the scoring-suite premium, SLG_rep ===
+  captured fraction of the scoring-suite premium, SLG_rep, stochastic (PRIMARY): f = (0.2196 - 0.2571) / 0.0417 = -0.901  [95% CI -1.078, -0.725]
+    per seed: -0.910 -1.465 -0.802 -0.598 -0.982 -0.898 -1.062 -0.922 -0.730 -0.642
+    verdict against the pre-specified 33% threshold (mean urgent >= 0.2709): NOT MET
+  captured fraction of the scoring-suite premium, SLG_rep, deterministic (co-reported): f = (0.1991 - 0.2571) / 0.0417 = -1.392  [95% CI -1.661, -1.122]
+    per seed: -1.282 -2.197 -1.225 -0.913 -1.678 -1.477 -1.599 -1.369 -0.937 -1.241
+    verdict against the pre-specified 33% threshold (mean urgent >= 0.2709): NOT MET
+
+=== ANALYSIS 3 (H2a) and secondary: paired by training seed ===
+  SLG_rep minus none, urgent-task completion, stochastic: mean -0.0052 [95% CI +/- 0.0079]; paired t: t=-1.487, p=0.1712; Wilcoxon: W=16, p=0.2754; Cohen dz=-0.470
+  SLG_rep minus none, overall completion, stochastic: mean +0.0037 [95% CI +/- 0.0158]; paired t: t=+0.532, p=0.6075; Wilcoxon: W=25, p=0.8457; Cohen dz=+0.168
+  SLG_rep minus SLG, urgent-task completion, stochastic: mean +0.0034 [95% CI +/- 0.0095]; paired t: t=+0.815, p=0.4358; Wilcoxon: W=18, p=0.3750; Cohen dz=+0.258
+  SLG_rep minus SLG, overall completion, stochastic: mean +0.0006 [95% CI +/- 0.0182]; paired t: t=+0.072, p=0.9440; Wilcoxon: W=25, p=0.8457; Cohen dz=+0.023
+  SLG_rep minus none, urgent-task completion, deterministic: mean -0.0052 [95% CI +/- 0.0128]; paired t: t=-0.927, p=0.3783; Wilcoxon: W=19, p=0.7344; Cohen dz=-0.293
+  SLG_rep minus none, overall completion, deterministic: mean +0.0017 [95% CI +/- 0.0194]; paired t: t=+0.204, p=0.8432; Wilcoxon: W=26, p=0.9219; Cohen dz=+0.064
+  SLG_rep minus SLG, urgent-task completion, deterministic: mean +0.0007 [95% CI +/- 0.0128]; paired t: t=+0.129, p=0.9005; Wilcoxon: W=26, p=0.9219; Cohen dz=+0.041
+  SLG_rep minus SLG, overall completion, deterministic: mean -0.0021 [95% CI +/- 0.0205]; paired t: t=-0.229, p=0.8242; Wilcoxon: W=18, p=0.3750; Cohen dz=-0.072
+
+VERDICTS (stochastic mode, primary): H2a NOT SUPPORTED (SLG_rep minus none urgent = -0.0052, paired t p = 0.1712, Wilcoxon p = 0.2754); H2b NOT SUPPORTED.
+Retention probes on the SLG_rep checkpoints (Stage 2) and the Stage-1 baseline/calibration: records/R1b_repaired_SLG_probes.txt.

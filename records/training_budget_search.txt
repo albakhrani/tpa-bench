@@ -1,0 +1,32 @@
+records/training_budget_search.txt (written 2026-09-15; review Q6; Step 6)
+
+RESULT: none. No training run in the repository exceeded 1000 episodes; the maximum training-curve
+length anywhere is 1000 episodes, so there are no held-out values from a longer run to report.
+
+Evidence
+1. Training-curve JSONs (lists of per-episode dicts; e.g. results/SLG_0_tableVR1b.json first entry
+   ep=0, last ep=999). Lengths per method prefix:
+   results/          none, S, SL, SLG, window, lstm, attn *_tableVR1b.json: 10 files each, min 1000 / max 1000;
+                     none, SLG *_tableVR1.json (R1 pilot): 3 each, 1000 / 1000; heur_*_tableV.json: 50.
+   results_P0/       all seven *_tableV prefixes 1000 / 1000 except none: 8 files, min 500, max 1000
+                     (none_3 600, none_4 500, none_5 600: truncated, not longer); *_small.json: 30.
+   results_P1/       all seven *_tableV prefixes 1000 / 1000; none_0_small.json: 1.
+   results/, results_P0/, results_P1/ were the only results directories when this search was run
+   (2026-09-15 12:16, before this session's post hoc runs; the 2000-episode runs pre-specified in
+   amendments/AMENDMENT_4_budget_2000.md are the first longer runs and are reported separately). Corroborated by
+   AUDIT_FINDINGS.md:577-578 "all 70 result JSONs have the full 1000 episodes".
+2. Checkpoints: ckpt/ (70 {cfg}_{seed}_tableVR1b.pt + 70 _best.pt + 12 tableVR1 pilot files) and
+   ckpt_P1/ (70 *_tableV.pt) encode config/seed/scale only; no name contains an episode count; R1b
+   campaign checkpoint mtimes span 2026-08-09 17:43:56 (first new-run _best file) to 2026-08-10 03:06:59
+   (last final checkpoint), i.e. 9.38 h for the 61 new runs; the manuscript's "9.56 h" (sections/sec6_results.tex)
+   is not reproducible from any file set in the repository (results-JSON mtimes give 9.13 h).
+3. Defaults and documented commands: train.py:18 --episodes default 1000; run_campaign.py:36 default
+   1000 and completion test run_campaign.py:10-16 (len(json) >= episodes); PROVENANCE.md:13 campaign
+   command carries no --episodes, :18 "1000 episodes per run; greedy checkpoint probes every 100
+   episodes"; PREREGISTRATION_PHASE_B.md:41 "lr 3e-4; 1000 episodes". Every other --episodes in the
+   repository is shorter: heuristic.py:11 (50), reproduce_smoke.sh:12 / .bat:12 / COLD_START_LOG.md:56
+   (30), archive/patchers/apply_patch2.py:78 and apply_patch3.py:58 (250), archive/PATCH_NOTES.md:35 (5).
+4. Keyword grep ("2000", "1500", "3000 episodes", "longer", "budget", "continued", "--episodes") over
+   .md/.py/.txt/.tex/.sh/.bat (run 2026-09-15 12:16, before this session's amendment files existed): no hit
+   describes a run longer than 1000; "continuation" hits refer to
+   the reuse of the nine G2-pilot runs (PROVENANCE.md:21-25), not to extended training.

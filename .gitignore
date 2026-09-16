@@ -1,0 +1,43 @@
+# Large experiment artifacts — not tracked in git.
+# The frozen record files (R0_stochastic_record.txt, R1b_confirmatory_record.txt)
+# ARE tracked; the README explains how to regenerate everything else.
+ckpt/
+ckpt_P1/
+ckpt_*/
+results/
+results_P0/
+results_P1/
+results_*/
+
+# Zenodo upload staging (built by the release process; uploaded manually)
+zenodo_upload/
+
+# Manuscript sources (kept outside this repository)
+paper/
+paper_inputs/
+paper_casdc/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Environments
+venv/
+.venv/
+env/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Isolated working directory of the post hoc BC-only diagnostic (amendments/DIAGNOSTIC_BC_only_2026-09-15.md)
+bc_only/
+
+# Isolated working directories of the post hoc experiments (amendments/AMENDMENT_2,3,4)
+ext_priv/
+ext_rep/
+ext2000/

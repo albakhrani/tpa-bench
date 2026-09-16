@@ -1,0 +1,39 @@
+records/R1b_reuse_sensitivity.txt (written 2026-09-15)
+Sensitivity of the R1b confirmatory statistics to the nine reused G2-pilot runs (none, S, SLG x seeds 0-2).
+Source of every per-seed value: R1b_confirmatory_record.utf8.txt (UTF-8 copy of the frozen R1b_confirmatory_record.txt);
+  per-seed lines none L3-L12, S L13-L22, SL L23-L32, SLG L33-L42, window L43-L52, lstm L53-L62, attn L63-L72; heuristic line L2.
+Heuristic (deterministic, 10 eval worlds): overall cr=0.5358, urgent surge_cr=0.2571 (L2).
+Formulas: 95% CI = t(0.975, n-1) * SD(ddof=1) / sqrt(n) (evaluate.py:121); one-sample t test (scipy.stats.ttest_1samp)
+  against the heuristic value on the same fixed suite, as in Table 5 of the manuscript; paired t = scipy.stats.ttest_rel;
+  Wilcoxon = scipy.stats.wilcoxon on the per-seed differences.
+
+[A] Reference, all 10 seeds (reproduces the record summary rows L75-L81 and Table 5)
+  method  n  overall mean [95% CI]        urgent mean [95% CI]        1-sample t vs heur overall: t, p   | vs heur urgent: p
+  none    10 0.5007 [0.4832, 0.5181]   0.2248 [0.2189, 0.2307]   t=-4.56, p=1.4e-03   | p=6.0e-07
+  S       10 0.5017 [0.4931, 0.5103]   0.2168 [0.2064, 0.2273]   t=-8.94, p=9.0e-06   | p=1.1e-05
+  SL      10 0.5021 [0.4869, 0.5174]   0.2173 [0.2106, 0.2240]   t=-4.99, p=7.4e-04   | p=3.0e-07
+  SLG     10 0.5038 [0.4900, 0.5176]   0.2161 [0.2087, 0.2235]   t=-5.24, p=5.3e-04   | p=5.4e-07
+  window  10 0.4995 [0.4796, 0.5194]   0.2207 [0.2120, 0.2294]   t=-4.12, p=2.6e-03   | p=5.8e-06
+  lstm    10 0.5060 [0.4872, 0.5249]   0.2208 [0.2146, 0.2270]   t=-3.57, p=6.0e-03   | p=3.3e-07
+  attn    10 0.4985 [0.4851, 0.5119]   0.2202 [0.2115, 0.2289]   t=-6.29, p=1.4e-04   | p=5.1e-06
+
+[B] EXCLUDING seeds 0-2 of none, S and SLG (n=7 for those three; the other four methods unchanged, n=10)
+  method  n  overall mean [95% CI]        urgent mean [95% CI]        1-sample t vs heur overall: t, p   | vs heur urgent: p
+  none     7 0.4959 [0.4783, 0.5135]   0.2264 [0.2175, 0.2352]   t=-5.54, p=1.5e-03   | p=1.4e-04
+  S        7 0.5029 [0.4897, 0.5161]   0.2220 [0.2114, 0.2327]   t=-6.08, p=9.0e-04   | p=2.0e-04
+  SL      10 0.5021 [0.4869, 0.5174]   0.2173 [0.2106, 0.2240]   t=-4.99, p=7.4e-04   | p=3.0e-07
+  SLG      7 0.5005 [0.4807, 0.5203]   0.2150 [0.2041, 0.2258]   t=-4.36, p=4.8e-03   | p=7.8e-05
+  window  10 0.4995 [0.4796, 0.5194]   0.2207 [0.2120, 0.2294]   t=-4.12, p=2.6e-03   | p=5.8e-06
+  lstm    10 0.5060 [0.4872, 0.5249]   0.2208 [0.2146, 0.2270]   t=-3.57, p=6.0e-03   | p=3.3e-07
+  attn    10 0.4985 [0.4851, 0.5119]   0.2202 [0.2115, 0.2289]   t=-6.29, p=1.4e-04   | p=5.1e-06
+
+[C] H1 (SLG vs none, urgent-task completion) on the seven remaining paired seeds 3-9
+  SLG  seeds 3-9: 0.2235 0.2203 0.2228 0.1905 0.2163 0.2101 0.2213   (L36-L42)
+  none seeds 3-9: 0.2403 0.2389 0.2220 0.2190 0.2174 0.2200 0.2269   (L6-L12)
+  mean difference SLG-none = -0.0114; paired t: t=-2.863, p=0.0287; Wilcoxon signed-rank: W=1, p=0.0312; Cohen dz=-1.082
+  (all ten seeds, for reference: mean difference -0.0087; paired t p=0.0301 [record L83 prints p=0.0298]; Wilcoxon p=0.0371)
+
+CONCLUSION (one line): No conclusion changes. Excluding the nine reused pilot runs, every learned method remains
+  significantly below the heuristic on overall completion (one-sample t, largest p = 6.0e-03) and on urgent-task
+  completion, and H1 remains negative and not supported (SLG-none = -0.0114 on seven paired seeds, paired t
+  p = 0.029, Wilcoxon p = 0.031); point estimates move by at most a few thousandths.

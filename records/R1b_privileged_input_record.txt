@@ -1,0 +1,130 @@
+records/R1b_privileged_input_record.txt  (written 2026-09-15T17:52:07; review M5 / M1; Step 7; post hoc, Amendment 3)
+Pre-specification: amendments/AMENDMENT_3_privileged_input.md (committed before the runs). Configuration none_priv via ext_privileged.py;
+frozen files unmodified. Privileged input = K-dim one-hot of env.surge_state(env.t) appended to the observation (herald..surge end).
+
+  training wall-clock (none_priv, 10 seeds, P3, 1000 episodes): 10 runs, 3 concurrent; start 2026-09-15T12:29:44, end 2026-09-15T17:51:08; total 19285 s (5.36 h); per-run wall min/median/max 2900/4423/7527 s; failures: none
+  hardware/software: 13th Gen Intel Core i9-13900HX (24 cores / 32 threads), 63.8 GB RAM, NVIDIA GeForce RTX 4080 Laptop GPU 12 GB (driver 596.08), Windows 11 Home 10.0.26200, Python 3.12.10, torch 2.13.0+cu126 (CUDA), numpy 2.5.0, scipy 1.18.0
+
+Comparison arm: frozen none checkpoints copied into ext_priv/ckpt (SHA-256 verified against the Step-1 inventory):
+  copied ckpt/none_0_tableVR1b_best.pt -> ext_priv\ckpt\none_0_tableVR1b_best.pt  sha256=f2aa8e01b1b531d8...  verified
+  copied ckpt/none_1_tableVR1b_best.pt -> ext_priv\ckpt\none_1_tableVR1b_best.pt  sha256=f8db3c5041fa617c...  verified
+  copied ckpt/none_2_tableVR1b_best.pt -> ext_priv\ckpt\none_2_tableVR1b_best.pt  sha256=a990c62aa4e8d57d...  verified
+  copied ckpt/none_3_tableVR1b_best.pt -> ext_priv\ckpt\none_3_tableVR1b_best.pt  sha256=e66adac502355556...  verified
+  copied ckpt/none_4_tableVR1b_best.pt -> ext_priv\ckpt\none_4_tableVR1b_best.pt  sha256=fa41ee316db1da6b...  verified
+  copied ckpt/none_5_tableVR1b_best.pt -> ext_priv\ckpt\none_5_tableVR1b_best.pt  sha256=e1703b8355b25ac3...  verified
+  copied ckpt/none_6_tableVR1b_best.pt -> ext_priv\ckpt\none_6_tableVR1b_best.pt  sha256=01ecb3caad2e61d2...  verified
+  copied ckpt/none_7_tableVR1b_best.pt -> ext_priv\ckpt\none_7_tableVR1b_best.pt  sha256=f36fa4d0fe2ec666...  verified
+  copied ckpt/none_8_tableVR1b_best.pt -> ext_priv\ckpt\none_8_tableVR1b_best.pt  sha256=58dd78f1052ff80b...  verified
+  copied ckpt/none_9_tableVR1b_best.pt -> ext_priv\ckpt\none_9_tableVR1b_best.pt  sha256=70ace5e049ea81cf...  verified
+
+EVALUATION (deterministic): C:\Users\book\AppData\Local\Programs\Python\Python312\python.exe ext_privileged.py evaluate --configs none_priv,none --scale tableV --regime R1b --seeds 10 --scored 3 --ckpt_dir ext_priv/ckpt   [wall 4376 s; raw output in ext_priv/eval_deterministic.txt]
+EVALUATION (stochastic): C:\Users\book\AppData\Local\Programs\Python\Python312\python.exe ext_privileged.py evaluate --configs none_priv,none --scale tableV --regime R1b --seeds 10 --scored 3 --ckpt_dir ext_priv/ckpt --stochastic   [wall 2290 s; raw output in ext_priv/eval_stochastic.txt]
+Heuristic on the same worlds (deterministic): cr=0.5358 surge_cr=0.2571; scoring-suite gate values (G1_RECORD.json): blind 0.2571, oracle 0.2988, premium 0.0417
+
+=== RAW EVALUATOR OUTPUT, DETERMINISTIC mode ===
+policy evaluation mode: GREEDY (argmax)
+heur (deterministic, 10 eval worlds): cr=0.5358 surge_cr=0.2571
+  none_priv seed0: greedy cr=0.5428 surge_cr=0.1943
+  none_priv seed1: greedy cr=0.5019 surge_cr=0.2147
+  none_priv seed2: greedy cr=0.5405 surge_cr=0.2098
+  none_priv seed3: greedy cr=0.4426 surge_cr=0.2010
+  none_priv seed4: greedy cr=0.5479 surge_cr=0.1948
+  none_priv seed5: greedy cr=0.4871 surge_cr=0.1900
+  none_priv seed6: greedy cr=0.4990 surge_cr=0.2038
+  none_priv seed7: greedy cr=0.4689 surge_cr=0.1931
+  none_priv seed8: greedy cr=0.4630 surge_cr=0.2253
+  none_priv seed9: greedy cr=0.5228 surge_cr=0.2026
+  none seed0: greedy cr=0.5730 surge_cr=0.1915
+  none seed1: greedy cr=0.5251 surge_cr=0.1992
+  none seed2: greedy cr=0.4943 surge_cr=0.2151
+  none seed3: greedy cr=0.4989 surge_cr=0.2108
+  none seed4: greedy cr=0.5067 surge_cr=0.2261
+  none seed5: greedy cr=0.4882 surge_cr=0.1964
+  none seed6: greedy cr=0.5206 surge_cr=0.1982
+  none seed7: greedy cr=0.5515 surge_cr=0.1947
+  none seed8: greedy cr=0.4909 surge_cr=0.2065
+  none seed9: greedy cr=0.5246 surge_cr=0.2054
+
+config   n    greedy mean   95%CI      vs heur (Welch)
+none_priv 10   0.5016      ±0.0262   t=-1.60 p=0.1307   surge_cr=0.2029
+none     10   0.5174      ±0.0198   t=-0.92 p=0.3734   surge_cr=0.2044
+
+=== RAW EVALUATOR OUTPUT, STOCHASTIC mode ===
+policy evaluation mode: STOCHASTIC (operating mode)
+heur (deterministic, 10 eval worlds): cr=0.5358 surge_cr=0.2571
+  none_priv seed0: greedy cr=0.5317 surge_cr=0.2209
+  none_priv seed1: greedy cr=0.4901 surge_cr=0.2323
+  none_priv seed2: greedy cr=0.5285 surge_cr=0.2361
+  none_priv seed3: greedy cr=0.4457 surge_cr=0.2206
+  none_priv seed4: greedy cr=0.5296 surge_cr=0.2184
+  none_priv seed5: greedy cr=0.4709 surge_cr=0.2103
+  none_priv seed6: greedy cr=0.4894 surge_cr=0.2237
+  none_priv seed7: greedy cr=0.4520 surge_cr=0.2169
+  none_priv seed8: greedy cr=0.4604 surge_cr=0.2396
+  none_priv seed9: greedy cr=0.5044 surge_cr=0.2257
+  none seed0: greedy cr=0.5489 surge_cr=0.2233
+  none seed1: greedy cr=0.5100 surge_cr=0.2216
+  none seed2: greedy cr=0.4763 surge_cr=0.2185
+  none seed3: greedy cr=0.4875 surge_cr=0.2403
+  none seed4: greedy cr=0.4999 surge_cr=0.2389
+  none seed5: greedy cr=0.4800 surge_cr=0.2220
+  none seed6: greedy cr=0.5018 surge_cr=0.2190
+  none seed7: greedy cr=0.5285 surge_cr=0.2174
+  none seed8: greedy cr=0.4699 surge_cr=0.2200
+  none seed9: greedy cr=0.5039 surge_cr=0.2269
+
+config   n    greedy mean   95%CI      vs heur (Welch)
+none_priv 10   0.4903      ±0.0234   t=-2.19 p=0.0452   surge_cr=0.2245
+none     10   0.5007      ±0.0174   t=-1.80 p=0.0973   surge_cr=0.2248
+
+=== REGRESSION CHECK: re-scored frozen none arm vs the frozen records ===
+  regression check, none (deterministic) vs R1b_confirmatory_greedy_record.txt L3-L12:
+    seed0: new cr=0.5730 surge=0.1915 | record cr=0.5730 surge=0.1915 | max|diff|=0.0000
+    seed1: new cr=0.5251 surge=0.1992 | record cr=0.5251 surge=0.1992 | max|diff|=0.0000
+    seed2: new cr=0.4943 surge=0.2151 | record cr=0.4943 surge=0.2151 | max|diff|=0.0000
+    seed3: new cr=0.4989 surge=0.2108 | record cr=0.4989 surge=0.2108 | max|diff|=0.0000
+    seed4: new cr=0.5067 surge=0.2261 | record cr=0.5067 surge=0.2261 | max|diff|=0.0000
+    seed5: new cr=0.4882 surge=0.1964 | record cr=0.4882 surge=0.1964 | max|diff|=0.0000
+    seed6: new cr=0.5206 surge=0.1982 | record cr=0.5206 surge=0.1982 | max|diff|=0.0000
+    seed7: new cr=0.5515 surge=0.1947 | record cr=0.5515 surge=0.1947 | max|diff|=0.0000
+    seed8: new cr=0.4909 surge=0.2065 | record cr=0.4909 surge=0.2065 | max|diff|=0.0000
+    seed9: new cr=0.5246 surge=0.2054 | record cr=0.5246 surge=0.2054 | max|diff|=0.0000
+    -> largest absolute difference over the 10 seeds: 0.0000 (identical at 4 decimals)
+  regression check, none (stochastic) vs R1b_confirmatory_record.utf8.txt L3-L12:
+    seed0: new cr=0.5489 surge=0.2233 | record cr=0.5489 surge=0.2233 | max|diff|=0.0000
+    seed1: new cr=0.5100 surge=0.2216 | record cr=0.5100 surge=0.2216 | max|diff|=0.0000
+    seed2: new cr=0.4763 surge=0.2185 | record cr=0.4763 surge=0.2185 | max|diff|=0.0000
+    seed3: new cr=0.4875 surge=0.2403 | record cr=0.4875 surge=0.2403 | max|diff|=0.0000
+    seed4: new cr=0.4999 surge=0.2389 | record cr=0.4999 surge=0.2389 | max|diff|=0.0000
+    seed5: new cr=0.4800 surge=0.2220 | record cr=0.4800 surge=0.2220 | max|diff|=0.0000
+    seed6: new cr=0.5018 surge=0.2190 | record cr=0.5018 surge=0.2190 | max|diff|=0.0000
+    seed7: new cr=0.5285 surge=0.2174 | record cr=0.5285 surge=0.2174 | max|diff|=0.0000
+    seed8: new cr=0.4699 surge=0.2200 | record cr=0.4699 surge=0.2200 | max|diff|=0.0000
+    seed9: new cr=0.5039 surge=0.2269 | record cr=0.5039 surge=0.2269 | max|diff|=0.0000
+    -> largest absolute difference over the 10 seeds: 0.0000 (identical at 4 decimals)
+
+=== ANALYSIS 1: per arm and mode (10 seeds; 95% CI = t(0.975,9) SD/sqrt(10); one-sample t vs the heuristic on the same suite) ===
+  [deterministic]
+  arm       n  overall mean [95% CI]           urgent mean [95% CI]            1-sample t vs heur overall: t, p   | vs heur urgent: t, p
+  none_priv 10 0.5017 [0.4755, 0.5278]   0.2029 [0.1950, 0.2108]   t=-2.95, p=1.6e-02   | t=-15.53, p=8.4e-08
+  none      10 0.5174 [0.4975, 0.5372]   0.2044 [0.1968, 0.2120]   t=-2.10, p=6.5e-02   | t=-15.64, p=7.8e-08
+  [stochastic]
+  arm       n  overall mean [95% CI]           urgent mean [95% CI]            1-sample t vs heur overall: t, p   | vs heur urgent: t, p
+  none_priv 10 0.4903 [0.4669, 0.5137]   0.2244 [0.2179, 0.2310]   t=-4.40, p=1.7e-03   | t=-11.31, p=1.3e-06
+  none      10 0.5007 [0.4832, 0.5181]   0.2248 [0.2189, 0.2307]   t=-4.56, p=1.4e-03   | t=-12.36, p=6.0e-07
+
+=== ANALYSIS 2 (H3a): captured fraction of the scoring-suite premium ===
+  captured fraction of the scoring-suite premium, none_priv, stochastic (PRIMARY): f = (0.2244 - 0.2571) / 0.0417 = -0.784  [95% CI -0.941, -0.628]
+    per seed: -0.870 -0.596 -0.505 -0.877 -0.930 -1.124 -0.802 -0.966 -0.421 -0.754
+    verdict against the pre-specified 33% threshold (mean urgent >= 0.2709): NOT MET
+  captured fraction of the scoring-suite premium, none_priv, deterministic (co-reported): f = (0.2029 - 0.2571) / 0.0417 = -1.301  [95% CI -1.490, -1.111]
+    per seed: -1.508 -1.018 -1.136 -1.347 -1.496 -1.611 -1.280 -1.537 -0.764 -1.309
+    verdict against the pre-specified 33% threshold (mean urgent >= 0.2709): NOT MET
+
+=== ANALYSIS 3 (H3b) and 4: none_priv vs none, paired by training seed ===
+  none_priv minus none, urgent-task completion, stochastic: mean -0.0003 [95% CI +/- 0.0101]; paired t: t=-0.076, p=0.9408; Wilcoxon: W=24, p=0.7695; Cohen dz=-0.024
+  none_priv minus none, overall completion, stochastic: mean -0.0104 [95% CI +/- 0.0252]; paired t: t=-0.935, p=0.3744; Wilcoxon: W=17, p=0.3223; Cohen dz=-0.296
+  none_priv minus none, urgent-task completion, deterministic: mean -0.0014 [95% CI +/- 0.0100]; paired t: t=-0.327, p=0.7510; Wilcoxon: W=24, p=0.7891; Cohen dz=-0.103
+  none_priv minus none, overall completion, deterministic: mean -0.0157 [95% CI +/- 0.0283]; paired t: t=-1.259, p=0.2397; Wilcoxon: W=15, p=0.2324; Cohen dz=-0.398
+
+VERDICTS (stochastic mode, primary): H3a NOT SUPPORTED; H3b NOT SUPPORTED (none_priv minus none urgent = -0.0003, paired t p = 0.9408, Wilcoxon p = 0.7695).

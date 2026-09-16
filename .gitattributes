@@ -1,0 +1,21 @@
+# Frozen records, registration documents and the audit report are stored and
+# checked out byte for byte, so the SHA-256 values listed in README.md hold on
+# every platform.
+AUDIT_FINDINGS.md -text
+COLD_START_LOG.md -text
+G1_RECORD.json -text
+G1_RECORD.md -text
+PREREGISTRATION_PHASE_B.md -text
+PREREG_*.md -text
+R0_stochastic_record.txt -text
+R0_stochastic_record.utf8.txt -text
+R1b_confirmatory_record.txt -text
+R1b_confirmatory_record.utf8.txt -text
+R1b_confirmatory_greedy_record.txt -text
+RANDOM_FLOOR.json -text
+amendments/** -text
+records/** -text
+
+# Shell scripts need LF line endings; batch files need CRLF.
+*.sh text eol=lf
+*.bat text eol=crlf

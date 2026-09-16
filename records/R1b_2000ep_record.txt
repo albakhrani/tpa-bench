@@ -1,0 +1,116 @@
+records/R1b_2000ep_record.txt  (written 2026-09-16T13:40:07; review Q6; Step 9; post hoc, Amendment 4)
+Pre-specification: amendments/AMENDMENT_4_budget_2000.md (committed before the runs). Frozen train.py / evaluate.py, unmodified;
+only --episodes 2000 differs from the campaign. Methods evaluated in this file: SLG, none.
+
+  training wall-clock (SLG,none, 10 seeds each, P3, 2000 episodes): 20 runs, 3 concurrent; start 2026-09-15T13:12:30, end 2026-09-16T13:39:37; total 88027 s (24.45 h); per-run wall min/median/max 3760/5235/49610 s; failures: none
+  hardware/software: 13th Gen Intel Core i9-13900HX (24 cores / 32 threads), 63.8 GB RAM, NVIDIA GeForce RTX 4080 Laptop GPU 12 GB (driver 596.08), Windows 11 Home 10.0.26200, Python 3.12.10, torch 2.13.0+cu126 (CUDA), numpy 2.5.0, scipy 1.18.0
+
+EVALUATION (deterministic): C:\Users\book\AppData\Local\Programs\Python\Python312\python.exe evaluate.py --scale tableV --regime R1b --seeds 10 --scored 3 --ckpt_dir ext2000/ckpt --configs SLG,none   [wall 1660 s; raw output in ext2000/eval_deterministic.txt]
+EVALUATION (stochastic): C:\Users\book\AppData\Local\Programs\Python\Python312\python.exe evaluate.py --scale tableV --regime R1b --seeds 10 --scored 3 --ckpt_dir ext2000/ckpt --configs SLG,none --stochastic   [wall 1788 s; raw output in ext2000/eval_stochastic.txt]
+Heuristic on the same worlds (deterministic): cr=0.5358 surge_cr=0.2571; scoring-suite gate values (G1_RECORD.json): blind 0.2571, oracle 0.2988, premium 0.0417
+
+=== RAW EVALUATOR OUTPUT, DETERMINISTIC mode, 2000-episode checkpoints ===
+policy evaluation mode: GREEDY (argmax)
+heur (deterministic, 10 eval worlds): cr=0.5358 surge_cr=0.2571
+  SLG seed0: greedy cr=0.5507 surge_cr=0.1792
+  SLG seed1: greedy cr=0.5299 surge_cr=0.1846
+  SLG seed2: greedy cr=0.5217 surge_cr=0.2067
+  SLG seed3: greedy cr=0.4975 surge_cr=0.2080
+  SLG seed4: greedy cr=0.5215 surge_cr=0.2016
+  SLG seed5: greedy cr=0.5553 surge_cr=0.2170
+  SLG seed6: greedy cr=0.5297 surge_cr=0.2006
+  SLG seed7: greedy cr=0.5408 surge_cr=0.2213
+  SLG seed8: greedy cr=0.5232 surge_cr=0.1916
+  SLG seed9: greedy cr=0.5228 surge_cr=0.1713
+  none seed0: greedy cr=0.5730 surge_cr=0.1915
+  none seed1: greedy cr=0.5142 surge_cr=0.1794
+  none seed2: greedy cr=0.4943 surge_cr=0.2151
+  none seed3: greedy cr=0.4995 surge_cr=0.2302
+  none seed4: greedy cr=0.5067 surge_cr=0.2261
+  none seed5: greedy cr=0.5697 surge_cr=0.1936
+  none seed6: greedy cr=0.5206 surge_cr=0.1982
+  none seed7: greedy cr=0.5332 surge_cr=0.2079
+  none seed8: greedy cr=0.4909 surge_cr=0.2065
+  none seed9: greedy cr=0.5060 surge_cr=0.1985
+
+config   n    greedy mean   95%CI      vs heur (Welch)
+SLG      10   0.5293      ±0.0119   t=-0.35 p=0.7348   surge_cr=0.1982
+none     10   0.5208      ±0.0210   t=-0.74 p=0.4711   surge_cr=0.2047
+-- paired by training seed vs SLG (greedy) --
+SLG vs none    : n=10 cr diff=+0.0085 (p=0.1535)  surge diff=-0.0065 (p=0.2588)
+
+=== RAW EVALUATOR OUTPUT, STOCHASTIC mode, 2000-episode checkpoints ===
+policy evaluation mode: STOCHASTIC (operating mode)
+heur (deterministic, 10 eval worlds): cr=0.5358 surge_cr=0.2571
+  SLG seed0: greedy cr=0.5380 surge_cr=0.2139
+  SLG seed1: greedy cr=0.5159 surge_cr=0.2034
+  SLG seed2: greedy cr=0.5024 surge_cr=0.2248
+  SLG seed3: greedy cr=0.4801 surge_cr=0.2235
+  SLG seed4: greedy cr=0.5074 surge_cr=0.2203
+  SLG seed5: greedy cr=0.5314 surge_cr=0.2228
+  SLG seed6: greedy cr=0.5071 surge_cr=0.2179
+  SLG seed7: greedy cr=0.5140 surge_cr=0.2221
+  SLG seed8: greedy cr=0.5012 surge_cr=0.2101
+  SLG seed9: greedy cr=0.4958 surge_cr=0.1957
+  none seed0: greedy cr=0.5489 surge_cr=0.2233
+  none seed1: greedy cr=0.4950 surge_cr=0.2053
+  none seed2: greedy cr=0.4763 surge_cr=0.2185
+  none seed3: greedy cr=0.4891 surge_cr=0.2378
+  none seed4: greedy cr=0.4999 surge_cr=0.2389
+  none seed5: greedy cr=0.5450 surge_cr=0.2093
+  none seed6: greedy cr=0.5018 surge_cr=0.2190
+  none seed7: greedy cr=0.5080 surge_cr=0.2187
+  none seed8: greedy cr=0.4699 surge_cr=0.2200
+  none seed9: greedy cr=0.4871 surge_cr=0.2150
+
+config   n    greedy mean   95%CI      vs heur (Welch)
+SLG      10   0.5093      ±0.0120   t=-1.41 p=0.1868   surge_cr=0.2154
+none     10   0.5021      ±0.0188   t=-1.70 p=0.1133   surge_cr=0.2206
+-- paired by training seed vs SLG (greedy) --
+SLG vs none    : n=10 cr diff=+0.0072 (p=0.1739)  surge diff=-0.0051 (p=0.1727)
+
+=== ANALYSIS 1: per method and mode at 2000 episodes (10 seeds; 95% CI = t(0.975,9) SD/sqrt(10); one-sample t vs the heuristic) ===
+  [deterministic]
+  arm       n  overall mean [95% CI]           urgent mean [95% CI]            1-sample t vs heur overall: t, p   | vs heur urgent: t, p
+  SLG       10 0.5293 [0.5174, 0.5412]   0.1982 [0.1865, 0.2098]   t=-1.24, p=2.5e-01   | t=-11.44, p=1.2e-06
+  none      10 0.5208 [0.4998, 0.5418]   0.2047 [0.1934, 0.2160]   t=-1.61, p=1.4e-01   | t=-10.48, p=2.4e-06
+  [stochastic]
+  arm       n  overall mean [95% CI]           urgent mean [95% CI]            1-sample t vs heur overall: t, p   | vs heur urgent: t, p
+  SLG       10 0.5093 [0.4973, 0.5213]   0.2155 [0.2085, 0.2224]   t=-4.99, p=7.5e-04   | t=-13.58, p=2.7e-07
+  none      10 0.5021 [0.4833, 0.5209]   0.2206 [0.2129, 0.2283]   t=-4.05, p=2.9e-03   | t=-10.73, p=2.0e-06
+
+=== ANALYSIS 2 (H4a): SLG vs none at 2000 episodes, paired by training seed ===
+  SLG minus none, urgent-task completion, stochastic: mean -0.0051 [95% CI +/- 0.0079]; paired t: t=-1.478, p=0.1736; Wilcoxon: W=14, p=0.1934; Cohen dz=-0.467
+  SLG minus none, overall completion, stochastic: mean +0.0072 [95% CI +/- 0.0111]; paired t: t=+1.477, p=0.1737; Wilcoxon: W=18, p=0.3750; Cohen dz=+0.467
+  SLG minus none, urgent-task completion, deterministic: mean -0.0065 [95% CI +/- 0.0122]; paired t: t=-1.208, p=0.2578; Wilcoxon: W=16, p=0.2754; Cohen dz=-0.382
+  SLG minus none, overall completion, deterministic: mean +0.0085 [95% CI +/- 0.0123]; paired t: t=+1.561, p=0.1530; Wilcoxon: W=13, p=0.1602; Cohen dz=+0.494
+
+=== ANALYSIS 3 (H4b): captured fraction of the scoring-suite premium at 2000 episodes ===
+  captured fraction of the scoring-suite premium, SLG, stochastic (PRIMARY): f = (0.2155 - 0.2571) / 0.0417 = -1.000  [95% CI -1.167, -0.834]
+    per seed: -1.038 -1.289 -0.776 -0.807 -0.884 -0.824 -0.942 -0.841 -1.129 -1.474
+    verdict against the pre-specified 33% threshold (mean urgent >= 0.2709): NOT MET
+  captured fraction of the scoring-suite premium, SLG, deterministic (co-reported): f = (0.1982 - 0.2571) / 0.0417 = -1.415  [95% CI -1.694, -1.135]
+    per seed: -1.870 -1.741 -1.210 -1.179 -1.333 -0.963 -1.357 -0.860 -1.573 -2.060
+    verdict against the pre-specified 33% threshold (mean urgent >= 0.2709): NOT MET
+  captured fraction of the scoring-suite premium, none, stochastic (PRIMARY): f = (0.2206 - 0.2571) / 0.0417 = -0.877  [95% CI -1.062, -0.693]
+    per seed: -0.812 -1.244 -0.927 -0.464 -0.438 -1.148 -0.915 -0.922 -0.891 -1.011
+    verdict against the pre-specified 33% threshold (mean urgent >= 0.2709): NOT MET
+  captured fraction of the scoring-suite premium, none, deterministic (co-reported): f = (0.2047 - 0.2571) / 0.0417 = -1.258  [95% CI -1.530, -0.987]
+    per seed: -1.575 -1.865 -1.009 -0.646 -0.745 -1.525 -1.414 -1.182 -1.215 -1.407
+    verdict against the pre-specified 33% threshold (mean urgent >= 0.2709): NOT MET
+
+=== ANALYSIS 4: budget effect, 2000-episode minus 1000-episode campaign checkpoint, paired by seed ===
+  SLG 2000ep minus 1000ep (R1b_confirmatory_record.utf8.txt L33-L42), urgent-task completion, stochastic: mean -0.0007 [95% CI +/- 0.0101]; paired t p=0.8807; Wilcoxon p=0.8438
+  SLG 2000ep minus 1000ep (R1b_confirmatory_record.utf8.txt L33-L42), overall completion, stochastic: mean +0.0055 [95% CI +/- 0.0109]; paired t p=0.2799; Wilcoxon p=0.3125
+  none 2000ep minus 1000ep (R1b_confirmatory_record.utf8.txt L3-L12), urgent-task completion, stochastic: mean -0.0042 [95% CI +/- 0.0048]; paired t p=0.0767; Wilcoxon p=0.1250
+  none 2000ep minus 1000ep (R1b_confirmatory_record.utf8.txt L3-L12), overall completion, stochastic: mean +0.0014 [95% CI +/- 0.0171]; paired t p=0.8540; Wilcoxon p=0.8125
+  SLG 2000ep minus 1000ep (R1b_confirmatory_greedy_record.txt L33-L42), urgent-task completion, deterministic: mean -0.0002 [95% CI +/- 0.0112]; paired t p=0.9654; Wilcoxon p=0.8438
+  SLG 2000ep minus 1000ep (R1b_confirmatory_greedy_record.txt L33-L42), overall completion, deterministic: mean +0.0081 [95% CI +/- 0.0124]; paired t p=0.1724; Wilcoxon p=0.2188
+  none 2000ep minus 1000ep (R1b_confirmatory_greedy_record.txt L3-L12), urgent-task completion, deterministic: mean +0.0003 [95% CI +/- 0.0075]; paired t p=0.9278; Wilcoxon p=1.0000
+  none 2000ep minus 1000ep (R1b_confirmatory_greedy_record.txt L3-L12), overall completion, deterministic: mean +0.0034 [95% CI +/- 0.0204]; paired t p=0.7126; Wilcoxon p=0.8125
+
+=== ANALYSIS 5: training-curve plateau check (ext2000/results/*.json; mean overall completion over episodes 900-999 vs 1900-1999, per seed then averaged) ===
+  SLG: n=10 runs; ep 900-999 mean 0.5108; ep 1900-1999 mean 0.4951; change -0.0156 [95% CI +/- 0.0160]
+  none: n=10 runs; ep 900-999 mean 0.5031; ep 1900-1999 mean 0.5016; change -0.0014 [95% CI +/- 0.0209]
+
+VERDICTS (stochastic mode, primary): H4a NOT SUPPORTED (SLG minus none urgent = -0.0051, paired t p = 0.1736); H4b(SLG) NOT SUPPORTED; H4b(none) NOT SUPPORTED.

@@ -1,0 +1,12 @@
+# TPA-Bench pinned dependencies (versions used to produce the published records).
+# Python 3.12.10 on Windows 11; any reasonably recent Python 3.10+ should work.
+#
+# torch: the records were produced with torch 2.13.0+cu126 (CUDA 12.6 build).
+# On Windows and macOS `pip install -r requirements.txt` installs a CPU build, which
+# suffices for tests.py, small-scale smoke runs, and evaluation. For GPU
+# training, install the matching CUDA build instead, e.g.:
+#   pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu126
+numpy==2.5.0
+scipy==1.18.0
+matplotlib==3.11.0
+torch==2.13.0

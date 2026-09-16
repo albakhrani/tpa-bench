@@ -1,0 +1,18 @@
+records/R1b_run_provenance.csv : notes and sources (written 2026-09-15)
+
+One row per run of the 70-run R1b confirmatory campaign (7 methods x 10 seeds).
+- checkpoint_file: the file evaluate.py loads for the confirmatory record. evaluate.py:59-62 prefers
+  {cfg}_{seed}_tableVR1b_best.pt unless --final_ckpt is given (evaluate.py:83,112); the record command
+  carried no --final_ckpt (PROVENANCE.md:30) and all 70 _best files exist, so every row was scored from
+  its _best file. The final (episode-1000) checkpoint is listed alongside for completeness.
+- sha256: SHA-256 of the file bytes as present in ckpt/ of this repository on 2026-09-15.
+- training_date_local: modification time (local clock of the training machine, UTC+08:00) of the loaded
+  checkpoint; train.py:157 writes _best when the greedy probe improves, train.py:160 writes the final
+  file after the last episode.
+- origin: 'G2 pilot (reused)' for none/S/SLG seeds 0-2, the pre-registered G2 pilot runs reused in the
+  confirmatory table per the registered continuation design (PROVENANCE.md:21-24; PREREG_R1B.md:27;
+  AUDIT_FINDINGS.md:546-550). The timestamps corroborate the split: the nine pilot _best files span
+  2026-08-09T00:09:03 .. 2026-08-09T01:22:27; the 61 new-run _best files span 2026-08-09T17:43:56 .. 2026-08-10T02:48:07.
+- protocol: P3 for all 70 (P3 is defined in PREREG_AMENDMENT_2.md:11-20, see PROVENANCE.md:16; base
+  protocol PREREGISTRATION_PHASE_B.md:41; PROVENANCE.md:13: run_campaign.py --configs
+  none,S,SL,SLG,window,lstm,attn --seeds 10 --scale tableV --regime R1b --parallel 3 --bc_init 40).

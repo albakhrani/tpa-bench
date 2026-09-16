@@ -1,0 +1,22 @@
+{
+  "date": "2026-08-19",
+  "regime": "R1b",
+  "gate_registered": "oracle-blind surge_cr >= +0.08 AND blind surge_cr <= 0.25",
+  "note": "Archived post hoc on audit finding C5: the pre-registration fixed the gate thresholds but not the world construction; both constructions are therefore measured and archived here.",
+  "A_design_seeds0-9_50eps_heuristicpy": {
+    "blind_cr": 0.5551320141365943,
+    "blind_surge_cr": 0.20378259720369996,
+    "oracle_cr": 0.5720760137561797,
+    "oracle_surge_cr": 0.2946709978182244,
+    "premium_surge_cr": 0.09088840061452447,
+    "G1_pass": true
+  },
+  "B_record_worlds5000-5009_w1s3": {
+    "blind_cr": 0.5358279960682074,
+    "blind_surge_cr": 0.2571360454246094,
+    "oracle_cr": 0.5215285802646579,
+    "oracle_surge_cr": 0.29880841596480806,
+    "premium_surge_cr": 0.04167237054019868,
+    "G1_pass": false
+  }
+}

@@ -1,0 +1,233 @@
+records/BC_ONLY_RECORD.txt  (written 2026-09-15T19:04:21; review M3 / Q3; Step 2)
+Pre-specification: amendments/DIAGNOSTIC_BC_only_2026-09-15.md (committed before the runs). Post hoc diagnostic; no hypothesis test.
+
+BC-ONLY POLICIES WERE RETRAINED, NOT READ FROM AN ARCHIVE: the campaign never saved its BC warm-start weights
+(train.py:36-76 has no torch.save; first campaign checkpoint at episode 99, train.py:153). Retrain command per (cfg, seed):
+  python train.py --config <cfg> --seed <s> --scale tableV --regime R1b --bc_init 40 --episodes 0   (cwd = bc_only/)
+  -> bc_only/ckpt/<cfg>_<s>_tableVR1b.pt written by train.py:160 (PPO loop train.py:102 runs zero iterations).
+  70 runs, 4 concurrent; start 2026-09-15T12:17:13, end 2026-09-15T12:28:29, total wall 676.0 s (11.3 min); per-run wall min/median/max = 29/33/48 s; failures: none.
+Hardware/software: 13th Gen Intel Core i9-13900HX (24 cores / 32 threads), 63.8 GB RAM, NVIDIA GeForce RTX 4080 Laptop GPU 12 GB (driver 596.08), Windows 11 Home 10.0.26200, Python 3.12.10, torch 2.13.0+cu126 (CUDA), numpy 2.5.0, scipy 1.18.0
+
+EVALUATION (frozen evaluate.py, unmodified): worlds 5000-5009, 1 warm-up + 3 scored episodes, sampling seed 9000+w.
+  deterministic: C:\Users\book\AppData\Local\Programs\Python\Python312\python.exe evaluate.py --scale tableV --regime R1b --seeds 10 --scored 3 --ckpt_dir bc_only/ckpt --final_ckpt   (wall 8006 s; raw output saved to bc_only/eval_greedy.txt)
+  stochastic:    C:\Users\book\AppData\Local\Programs\Python\Python312\python.exe evaluate.py --scale tableV --regime R1b --seeds 10 --scored 3 --ckpt_dir bc_only/ckpt --final_ckpt --stochastic   (wall 15736 s; raw output saved to bc_only/eval_stochastic.txt)
+  heuristic on the same worlds (deterministic): cr=0.5358 surge_cr=0.2571
+
+=== RAW EVALUATOR OUTPUT, BC-only, DETERMINISTIC (greedy) mode ===
+policy evaluation mode: GREEDY (argmax)
+heur (deterministic, 10 eval worlds): cr=0.5358 surge_cr=0.2571
+  none seed0: greedy cr=0.5185 surge_cr=0.2010
+  none seed1: greedy cr=0.4765 surge_cr=0.2057
+  none seed2: greedy cr=0.4865 surge_cr=0.2308
+  none seed3: greedy cr=0.4996 surge_cr=0.2089
+  none seed4: greedy cr=0.5001 surge_cr=0.2244
+  none seed5: greedy cr=0.4720 surge_cr=0.2186
+  none seed6: greedy cr=0.4862 surge_cr=0.2234
+  none seed7: greedy cr=0.4979 surge_cr=0.1997
+  none seed8: greedy cr=0.4758 surge_cr=0.2340
+  none seed9: greedy cr=0.4802 surge_cr=0.2331
+  S seed0: greedy cr=0.4671 surge_cr=0.2057
+  S seed1: greedy cr=0.4788 surge_cr=0.2187
+  S seed2: greedy cr=0.5013 surge_cr=0.2337
+  S seed3: greedy cr=0.5123 surge_cr=0.2179
+  S seed4: greedy cr=0.4854 surge_cr=0.2253
+  S seed5: greedy cr=0.5144 surge_cr=0.2062
+  S seed6: greedy cr=0.4669 surge_cr=0.2228
+  S seed7: greedy cr=0.5303 surge_cr=0.2178
+  S seed8: greedy cr=0.4720 surge_cr=0.2321
+  S seed9: greedy cr=0.4753 surge_cr=0.2239
+  SL seed0: greedy cr=0.4874 surge_cr=0.2099
+  SL seed1: greedy cr=0.4826 surge_cr=0.2212
+  SL seed2: greedy cr=0.4919 surge_cr=0.2311
+  SL seed3: greedy cr=0.5095 surge_cr=0.2185
+  SL seed4: greedy cr=0.4762 surge_cr=0.2395
+  SL seed5: greedy cr=0.5207 surge_cr=0.2089
+  SL seed6: greedy cr=0.4521 surge_cr=0.2194
+  SL seed7: greedy cr=0.5299 surge_cr=0.2178
+  SL seed8: greedy cr=0.4608 surge_cr=0.2321
+  SL seed9: greedy cr=0.4606 surge_cr=0.2227
+  SLG seed0: greedy cr=0.4952 surge_cr=0.2088
+  SLG seed1: greedy cr=0.4832 surge_cr=0.2266
+  SLG seed2: greedy cr=0.4975 surge_cr=0.2201
+  SLG seed3: greedy cr=0.5052 surge_cr=0.2250
+  SLG seed4: greedy cr=0.4768 surge_cr=0.2385
+  SLG seed5: greedy cr=0.5138 surge_cr=0.1923
+  SLG seed6: greedy cr=0.4618 surge_cr=0.2265
+  SLG seed7: greedy cr=0.5333 surge_cr=0.2216
+  SLG seed8: greedy cr=0.4576 surge_cr=0.2295
+  SLG seed9: greedy cr=0.4552 surge_cr=0.2090
+  window seed0: greedy cr=0.4899 surge_cr=0.2151
+  window seed1: greedy cr=0.4930 surge_cr=0.2297
+  window seed2: greedy cr=0.5013 surge_cr=0.2122
+  window seed3: greedy cr=0.5401 surge_cr=0.2213
+  window seed4: greedy cr=0.4984 surge_cr=0.2343
+  window seed5: greedy cr=0.4500 surge_cr=0.2224
+  window seed6: greedy cr=0.4682 surge_cr=0.2214
+  window seed7: greedy cr=0.4939 surge_cr=0.2119
+  window seed8: greedy cr=0.4722 surge_cr=0.2380
+  window seed9: greedy cr=0.4855 surge_cr=0.2292
+  lstm seed0: greedy cr=0.5154 surge_cr=0.2129
+  lstm seed1: greedy cr=0.5008 surge_cr=0.2029
+  lstm seed2: greedy cr=0.4980 surge_cr=0.2108
+  lstm seed3: greedy cr=0.5128 surge_cr=0.2388
+  lstm seed4: greedy cr=0.5192 surge_cr=0.2258
+  lstm seed5: greedy cr=0.4337 surge_cr=0.2183
+  lstm seed6: greedy cr=0.4749 surge_cr=0.2269
+  lstm seed7: greedy cr=0.4963 surge_cr=0.2171
+  lstm seed8: greedy cr=0.4894 surge_cr=0.2184
+  lstm seed9: greedy cr=0.5030 surge_cr=0.2329
+  attn seed0: greedy cr=0.5224 surge_cr=0.2137
+  attn seed1: greedy cr=0.5114 surge_cr=0.2084
+  attn seed2: greedy cr=0.5128 surge_cr=0.1897
+  attn seed3: greedy cr=0.5134 surge_cr=0.2407
+  attn seed4: greedy cr=0.4917 surge_cr=0.2282
+  attn seed5: greedy cr=0.4708 surge_cr=0.2134
+  attn seed6: greedy cr=0.4783 surge_cr=0.2046
+  attn seed7: greedy cr=0.4902 surge_cr=0.2318
+  attn seed8: greedy cr=0.5047 surge_cr=0.2371
+  attn seed9: greedy cr=0.4837 surge_cr=0.2305
+
+config   n    greedy mean   95%CI      vs heur (Welch)
+none     10   0.4893      ±0.0104   t=-2.50 p=0.0309   surge_cr=0.2180
+S        10   0.4904      ±0.0161   t=-2.35 p=0.0374   surge_cr=0.2204
+SL       10   0.4872      ±0.0188   t=-2.45 p=0.0295   surge_cr=0.2221
+SLG      10   0.4880      ±0.0184   t=-2.42 p=0.0314   surge_cr=0.2198
+window   10   0.4893      ±0.0171   t=-2.39 p=0.0343   surge_cr=0.2235
+lstm     10   0.4943      ±0.0179   t=-2.11 p=0.0559   surge_cr=0.2205
+attn     10   0.4979      ±0.0124   t=-2.01 p=0.0701   surge_cr=0.2198
+-- paired by training seed vs SLG (greedy) --
+SLG vs none    : n=10 cr diff=-0.0014 (p=0.8696)  surge diff=+0.0018 (p=0.7538)
+SLG vs S       : n=10 cr diff=-0.0024 (p=0.5703)  surge diff=-0.0006 (p=0.8505)
+SLG vs SL      : n=10 cr diff=+0.0008 (p=0.6716)  surge diff=-0.0023 (p=0.4176)
+SLG vs window  : n=10 cr diff=-0.0013 (p=0.8983)  surge diff=-0.0038 (p=0.3818)
+SLG vs lstm    : n=10 cr diff=-0.0064 (p=0.6139)  surge diff=-0.0007 (p=0.8935)
+SLG vs attn    : n=10 cr diff=-0.0100 (p=0.3195)  surge diff=-0.0000 (p=0.9958)
+=== RAW EVALUATOR OUTPUT, BC-only, STOCHASTIC (operating) mode ===
+policy evaluation mode: STOCHASTIC (operating mode)
+heur (deterministic, 10 eval worlds): cr=0.5358 surge_cr=0.2571
+  none seed0: greedy cr=0.4939 surge_cr=0.2167
+  none seed1: greedy cr=0.4648 surge_cr=0.2294
+  none seed2: greedy cr=0.4617 surge_cr=0.2277
+  none seed3: greedy cr=0.4819 surge_cr=0.2289
+  none seed4: greedy cr=0.4950 surge_cr=0.2424
+  none seed5: greedy cr=0.4604 surge_cr=0.2291
+  none seed6: greedy cr=0.4738 surge_cr=0.2376
+  none seed7: greedy cr=0.4781 surge_cr=0.2277
+  none seed8: greedy cr=0.4642 surge_cr=0.2538
+  none seed9: greedy cr=0.4657 surge_cr=0.2420
+  S seed0: greedy cr=0.4627 surge_cr=0.2291
+  S seed1: greedy cr=0.4713 surge_cr=0.2361
+  S seed2: greedy cr=0.4866 surge_cr=0.2368
+  S seed3: greedy cr=0.4948 surge_cr=0.2393
+  S seed4: greedy cr=0.4744 surge_cr=0.2450
+  S seed5: greedy cr=0.4968 surge_cr=0.2291
+  S seed6: greedy cr=0.4694 surge_cr=0.2514
+  S seed7: greedy cr=0.5145 surge_cr=0.2464
+  S seed8: greedy cr=0.4586 surge_cr=0.2502
+  S seed9: greedy cr=0.4675 surge_cr=0.2453
+  SL seed0: greedy cr=0.4752 surge_cr=0.2284
+  SL seed1: greedy cr=0.4768 surge_cr=0.2417
+  SL seed2: greedy cr=0.4784 surge_cr=0.2400
+  SL seed3: greedy cr=0.4914 surge_cr=0.2399
+  SL seed4: greedy cr=0.4699 surge_cr=0.2494
+  SL seed5: greedy cr=0.5028 surge_cr=0.2314
+  SL seed6: greedy cr=0.4580 surge_cr=0.2517
+  SL seed7: greedy cr=0.5113 surge_cr=0.2464
+  SL seed8: greedy cr=0.4538 surge_cr=0.2493
+  SL seed9: greedy cr=0.4555 surge_cr=0.2409
+  SLG seed0: greedy cr=0.4800 surge_cr=0.2341
+  SLG seed1: greedy cr=0.4778 surge_cr=0.2411
+  SLG seed2: greedy cr=0.4805 surge_cr=0.2307
+  SLG seed3: greedy cr=0.4889 surge_cr=0.2398
+  SLG seed4: greedy cr=0.4712 surge_cr=0.2513
+  SLG seed5: greedy cr=0.4999 surge_cr=0.2248
+  SLG seed6: greedy cr=0.4642 surge_cr=0.2474
+  SLG seed7: greedy cr=0.5143 surge_cr=0.2452
+  SLG seed8: greedy cr=0.4525 surge_cr=0.2445
+  SLG seed9: greedy cr=0.4518 surge_cr=0.2351
+  window seed0: greedy cr=0.4823 surge_cr=0.2390
+  window seed1: greedy cr=0.4752 surge_cr=0.2392
+  window seed2: greedy cr=0.4837 surge_cr=0.2346
+  window seed3: greedy cr=0.5162 surge_cr=0.2426
+  window seed4: greedy cr=0.4833 surge_cr=0.2390
+  window seed5: greedy cr=0.4561 surge_cr=0.2410
+  window seed6: greedy cr=0.4745 surge_cr=0.2423
+  window seed7: greedy cr=0.4714 surge_cr=0.2277
+  window seed8: greedy cr=0.4646 surge_cr=0.2510
+  window seed9: greedy cr=0.4772 surge_cr=0.2436
+  lstm seed0: greedy cr=0.4999 surge_cr=0.2439
+  lstm seed1: greedy cr=0.4922 surge_cr=0.2286
+  lstm seed2: greedy cr=0.4866 surge_cr=0.2275
+  lstm seed3: greedy cr=0.4944 surge_cr=0.2524
+  lstm seed4: greedy cr=0.4998 surge_cr=0.2365
+  lstm seed5: greedy cr=0.4386 surge_cr=0.2423
+  lstm seed6: greedy cr=0.4694 surge_cr=0.2485
+  lstm seed7: greedy cr=0.4667 surge_cr=0.2222
+  lstm seed8: greedy cr=0.4806 surge_cr=0.2426
+  lstm seed9: greedy cr=0.4863 surge_cr=0.2344
+  attn seed0: greedy cr=0.4969 surge_cr=0.2325
+  attn seed1: greedy cr=0.4932 surge_cr=0.2321
+  attn seed2: greedy cr=0.5049 surge_cr=0.2218
+  attn seed3: greedy cr=0.4944 surge_cr=0.2410
+  attn seed4: greedy cr=0.4811 surge_cr=0.2448
+  attn seed5: greedy cr=0.4620 surge_cr=0.2270
+  attn seed6: greedy cr=0.4808 surge_cr=0.2355
+  attn seed7: greedy cr=0.4642 surge_cr=0.2298
+  attn seed8: greedy cr=0.4875 surge_cr=0.2527
+  attn seed9: greedy cr=0.4828 surge_cr=0.2406
+
+config   n    greedy mean   95%CI      vs heur (Welch)
+none     10   0.4739      ±0.0092   t=-3.35 p=0.0074   surge_cr=0.2335
+S        10   0.4797      ±0.0128   t=-2.98 p=0.0129   surge_cr=0.2409
+SL       10   0.4773      ±0.0140   t=-3.07 p=0.0105   surge_cr=0.2419
+SLG      10   0.4781      ±0.0141   t=-3.03 p=0.0113   surge_cr=0.2394
+window   10   0.4785      ±0.0113   t=-3.07 p=0.0114   surge_cr=0.2400
+lstm     10   0.4814      ±0.0135   t=-2.87 p=0.0154   surge_cr=0.2379
+attn     10   0.4848      ±0.0098   t=-2.76 p=0.0202   surge_cr=0.2358
+-- paired by training seed vs SLG (greedy) --
+SLG vs none    : n=10 cr diff=+0.0042 (p=0.5687)  surge diff=+0.0059 (p=0.0893)
+SLG vs S       : n=10 cr diff=-0.0016 (p=0.5931)  surge diff=-0.0015 (p=0.4215)
+SLG vs SL      : n=10 cr diff=+0.0008 (p=0.4710)  surge diff=-0.0025 (p=0.1108)
+SLG vs window  : n=10 cr diff=-0.0003 (p=0.9658)  surge diff=-0.0006 (p=0.8527)
+SLG vs lstm    : n=10 cr diff=-0.0033 (p=0.7511)  surge diff=+0.0015 (p=0.7180)
+SLG vs attn    : n=10 cr diff=-0.0067 (p=0.4740)  surge diff=+0.0036 (p=0.1778)
+
+=== FINAL P3 POLICIES (ckpt/*_tableVR1b_best.pt), DETERMINISTIC mode, BOTH endpoints ===
+Copied from R1b_confirmatory_greedy_record.txt (computed 2026-09-07 post hoc from the archived checkpoints); per-seed lines cited.
+  none    L3-L12: s0:0.5730/0.1915 s1:0.5251/0.1992 s2:0.4943/0.2151 s3:0.4989/0.2108 s4:0.5067/0.2261 s5:0.4882/0.1964 s6:0.5206/0.1982 s7:0.5515/0.1947 s8:0.4909/0.2065 s9:0.5246/0.2054
+          overall mean 0.5174 [95% CI +/- 0.0198]   urgent mean 0.2044 [+/- 0.0076]
+  S       L13-L22: s0:0.5069/0.1788 s1:0.4997/0.1613 s2:0.5242/0.1951 s3:0.5284/0.2144 s4:0.5261/0.1880 s5:0.5274/0.1909 s6:0.5300/0.1947 s7:0.5442/0.2108 s8:0.4804/0.2320 s9:0.5059/0.2193
+          overall mean 0.5173 [95% CI +/- 0.0134]   urgent mean 0.1985 [+/- 0.0149]
+  SL      L23-L32: s0:0.5278/0.2004 s1:0.4776/0.1861 s2:0.5292/0.1979 s3:0.5056/0.2149 s4:0.5249/0.1937 s5:0.5280/0.1940 s6:0.5510/0.2006 s7:0.5432/0.2092 s8:0.4893/0.1833 s9:0.4891/0.1941
+          overall mean 0.5166 [95% CI +/- 0.0177]   urgent mean 0.1974 [+/- 0.0069]
+  SLG     L33-L42: s0:0.5330/0.1876 s1:0.5092/0.1939 s2:0.5362/0.2132 s3:0.4975/0.2080 s4:0.5215/0.2016 s5:0.5553/0.2170 s6:0.4818/0.1745 s7:0.5306/0.1978 s8:0.5232/0.1916 s9:0.5237/0.1989
+          overall mean 0.5212 [95% CI +/- 0.0149]   urgent mean 0.1984 [+/- 0.0090]
+  window  L43-L52: s0:0.5316/0.1964 s1:0.5278/0.1655 s2:0.4743/0.1957 s3:0.4979/0.2011 s4:0.5484/0.2025 s5:0.4507/0.1993 s6:0.5143/0.2008 s7:0.5493/0.1911 s8:0.4920/0.2351 s9:0.5130/0.1885
+          overall mean 0.5099 [95% CI +/- 0.0227]   urgent mean 0.1976 [+/- 0.0122]
+  lstm    L53-L62: s0:0.5711/0.1852 s1:0.5192/0.1862 s2:0.5322/0.1813 s3:0.4937/0.2154 s4:0.5591/0.2000 s5:0.4838/0.2073 s6:0.5129/0.1941 s7:0.5348/0.2001 s8:0.4827/0.2249 s9:0.5256/0.1952
+          overall mean 0.5215 [95% CI +/- 0.0213]   urgent mean 0.1990 [+/- 0.0099]
+  attn    L63-L72: s0:0.5480/0.1902 s1:0.5269/0.2162 s2:0.5117/0.1854 s3:0.5535/0.2019 s4:0.5213/0.2102 s5:0.5201/0.2104 s6:0.5086/0.1938 s7:0.4974/0.2070 s8:0.5089/0.2169 s9:0.4881/0.2183
+          overall mean 0.5184 [95% CI +/- 0.0147]   urgent mean 0.2050 [+/- 0.0084]
+Stochastic-mode final P3 values are the frozen record R1b_confirmatory_record.utf8.txt, per-seed lines none L3-L12, S L13-L22, SL L23-L32, SLG L33-L42, window L43-L52, lstm L53-L62, attn L63-L72.
+
+=== PAIRED DIFFERENCE: final P3 minus BC-only, per configuration and mode (10 seeds; mean [95% CI, t df=9]) ===
+  cfg     mode           BC-only overall  P3 overall   d_overall              BC-only urgent  P3 urgent   d_urgent
+  none    deterministic  0.4893          0.5174       +0.0281 [+/- 0.0152]   0.2180          0.2044      -0.0136 [+/- 0.0083]
+  S       deterministic  0.4904          0.5173       +0.0269 [+/- 0.0121]   0.2204          0.1985      -0.0219 [+/- 0.0135]
+  SL      deterministic  0.4872          0.5166       +0.0294 [+/- 0.0219]   0.2221          0.1974      -0.0247 [+/- 0.0114]
+  SLG     deterministic  0.4880          0.5212       +0.0332 [+/- 0.0181]   0.2198          0.1984      -0.0214 [+/- 0.0152]
+  window  deterministic  0.4893          0.5099       +0.0207 [+/- 0.0239]   0.2235          0.1976      -0.0259 [+/- 0.0119]
+  lstm    deterministic  0.4944          0.5215       +0.0272 [+/- 0.0172]   0.2205          0.1990      -0.0215 [+/- 0.0091]
+  attn    deterministic  0.4979          0.5184       +0.0205 [+/- 0.0122]   0.2198          0.2050      -0.0148 [+/- 0.0095]
+  none    stochastic     0.4739          0.5007       +0.0267 [+/- 0.0139]   0.2335          0.2248      -0.0087 [+/- 0.0090]
+  S       stochastic     0.4797          0.5017       +0.0220 [+/- 0.0096]   0.2409          0.2168      -0.0240 [+/- 0.0096]
+  SL      stochastic     0.4773          0.5021       +0.0248 [+/- 0.0166]   0.2419          0.2173      -0.0246 [+/- 0.0111]
+  SLG     stochastic     0.4781          0.5038       +0.0257 [+/- 0.0157]   0.2394          0.2161      -0.0233 [+/- 0.0113]
+  window  stochastic     0.4784          0.4995       +0.0211 [+/- 0.0207]   0.2400          0.2207      -0.0193 [+/- 0.0081]
+  lstm    stochastic     0.4814          0.5060       +0.0246 [+/- 0.0163]   0.2379          0.2208      -0.0171 [+/- 0.0073]
+  attn    stochastic     0.4848          0.4985       +0.0137 [+/- 0.0142]   0.2358          0.2202      -0.0156 [+/- 0.0082]
+
+THREE-LINE NOTE (how far PPO moves each policy away from its behavior-cloned demonstrator; numbers above):
+  deterministic: BC-only policies score 0.4872-0.4979 overall and 0.2180-0.2235 urgent (heuristic 0.5358/0.2571); PPO shifts overall completion by +0.0205 to +0.0332 (mean over configs +0.0266) and urgent-task completion by -0.0259 to -0.0136 (mean -0.0205).
+  stochastic   : BC-only policies score 0.4739-0.4848 overall and 0.2335-0.2419 urgent (heuristic 0.5358/0.2571); PPO shifts overall completion by +0.0137 to +0.0267 (mean over configs +0.0227) and urgent-task completion by -0.0246 to -0.0087 (mean -0.0189).
+  both modes   : PPO moves every policy in the same direction in both modes, up on overall completion and down on urgent-task completion; the BC-only urgent values (0.2180-0.2235 deterministic, 0.2335-0.2419 stochastic) exceed every final P3 value (0.1974-0.2050 deterministic, R1b_confirmatory_greedy_record.txt L75-L81; 0.2161-0.2248 stochastic, R1b_confirmatory_record.utf8.txt L75-L81), so part of the demonstrator urgent-task performance is traded away by PPO.

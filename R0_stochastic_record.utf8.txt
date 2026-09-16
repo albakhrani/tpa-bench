@@ -1,0 +1,88 @@
+﻿policy evaluation mode: STOCHASTIC (operating mode)
+heur (deterministic, 10 eval worlds): cr=0.5333 surge_cr=0.0000
+  none seed0: greedy cr=0.3368 surge_cr=0.0000
+  none seed1: greedy cr=0.3523 surge_cr=0.0000
+  none seed2: greedy cr=0.3303 surge_cr=0.0000
+  none seed3: greedy cr=0.3336 surge_cr=0.0000
+  none seed4: greedy cr=0.3343 surge_cr=0.0000
+  none seed5: greedy cr=0.4064 surge_cr=0.0000
+  none seed6: greedy cr=0.3333 surge_cr=0.0000
+  none seed7: greedy cr=0.3767 surge_cr=0.0000
+  none seed8: greedy cr=0.3233 surge_cr=0.0000
+  none seed9: greedy cr=0.3829 surge_cr=0.0000
+  S seed0: greedy cr=0.3346 surge_cr=0.0000
+  S seed1: greedy cr=0.3284 surge_cr=0.0000
+  S seed2: greedy cr=0.3433 surge_cr=0.0000
+  S seed3: greedy cr=0.3363 surge_cr=0.0000
+  S seed4: greedy cr=0.3424 surge_cr=0.0000
+  S seed5: greedy cr=0.3848 surge_cr=0.0000
+  S seed6: greedy cr=0.3377 surge_cr=0.0000
+  S seed7: greedy cr=0.3696 surge_cr=0.0000
+  S seed8: greedy cr=0.3354 surge_cr=0.0000
+  S seed9: greedy cr=0.3871 surge_cr=0.0000
+  SL seed0: greedy cr=0.3070 surge_cr=0.0000
+  SL seed1: greedy cr=0.3267 surge_cr=0.0000
+  SL seed2: greedy cr=0.3214 surge_cr=0.0000
+  SL seed3: greedy cr=0.3134 surge_cr=0.0000
+  SL seed4: greedy cr=0.3515 surge_cr=0.0000
+  SL seed5: greedy cr=0.3800 surge_cr=0.0000
+  SL seed6: greedy cr=0.3352 surge_cr=0.0000
+  SL seed7: greedy cr=0.3679 surge_cr=0.0000
+  SL seed8: greedy cr=0.3230 surge_cr=0.0000
+  SL seed9: greedy cr=0.3876 surge_cr=0.0000
+  SLG seed0: greedy cr=0.3432 surge_cr=0.0000
+  SLG seed1: greedy cr=0.3676 surge_cr=0.0000
+  SLG seed2: greedy cr=0.3323 surge_cr=0.0000
+  SLG seed3: greedy cr=0.3131 surge_cr=0.0000
+  SLG seed4: greedy cr=0.3404 surge_cr=0.0000
+  SLG seed5: greedy cr=0.3912 surge_cr=0.0000
+  SLG seed6: greedy cr=0.3501 surge_cr=0.0000
+  SLG seed7: greedy cr=0.3358 surge_cr=0.0000
+  SLG seed8: greedy cr=0.3290 surge_cr=0.0000
+  SLG seed9: greedy cr=0.3786 surge_cr=0.0000
+  window seed0: greedy cr=0.3297 surge_cr=0.0000
+  window seed1: greedy cr=0.3069 surge_cr=0.0000
+  window seed2: greedy cr=0.3431 surge_cr=0.0000
+  window seed3: greedy cr=0.3166 surge_cr=0.0000
+  window seed4: greedy cr=0.3267 surge_cr=0.0000
+  window seed5: greedy cr=0.3595 surge_cr=0.0000
+  window seed6: greedy cr=0.3174 surge_cr=0.0000
+  window seed7: greedy cr=0.3837 surge_cr=0.0000
+  window seed8: greedy cr=0.3078 surge_cr=0.0000
+  window seed9: greedy cr=0.3743 surge_cr=0.0000
+  lstm seed0: greedy cr=0.3443 surge_cr=0.0000
+  lstm seed1: greedy cr=0.3430 surge_cr=0.0000
+  lstm seed2: greedy cr=0.3409 surge_cr=0.0000
+  lstm seed3: greedy cr=0.3403 surge_cr=0.0000
+  lstm seed4: greedy cr=0.3481 surge_cr=0.0000
+  lstm seed5: greedy cr=0.3965 surge_cr=0.0000
+  lstm seed6: greedy cr=0.3378 surge_cr=0.0000
+  lstm seed7: greedy cr=0.3856 surge_cr=0.0000
+  lstm seed8: greedy cr=0.3291 surge_cr=0.0000
+  lstm seed9: greedy cr=0.3789 surge_cr=0.0000
+  attn seed0: greedy cr=0.3061 surge_cr=0.0000
+  attn seed1: greedy cr=0.3188 surge_cr=0.0000
+  attn seed2: greedy cr=0.3527 surge_cr=0.0000
+  attn seed3: greedy cr=0.3419 surge_cr=0.0000
+  attn seed4: greedy cr=0.3329 surge_cr=0.0000
+  attn seed5: greedy cr=0.3914 surge_cr=0.0000
+  attn seed6: greedy cr=0.3072 surge_cr=0.0000
+  attn seed7: greedy cr=0.3421 surge_cr=0.0000
+  attn seed8: greedy cr=0.3228 surge_cr=0.0000
+  attn seed9: greedy cr=0.3461 surge_cr=0.0000
+
+config   n    greedy mean   95%CI      vs heur (Welch)
+none     10   0.3510      ▒0.0200   t=-9.99 p=0.0000   surge_cr=0.0000
+S        10   0.3500      ▒0.0157   t=-10.54 p=0.0000   surge_cr=0.0000
+SL       10   0.3414      ▒0.0205   t=-10.46 p=0.0000   surge_cr=0.0000
+SLG      10   0.3481      ▒0.0173   t=-10.47 p=0.0000   surge_cr=0.0000
+window   10   0.3366      ▒0.0197   t=-10.82 p=0.0000   surge_cr=0.0000
+lstm     10   0.3545      ▒0.0167   t=-10.17 p=0.0000   surge_cr=0.0000
+attn     10   0.3362      ▒0.0181   t=-11.05 p=0.0000   surge_cr=0.0000
+-- paired by training seed vs SLG (greedy) --
+SLG vs none    : n=10 cr diff=-0.0029 (p=0.6268)  surge diff=+0.0000 (p=nan)
+SLG vs S       : n=10 cr diff=-0.0018 (p=0.7813)  surge diff=+0.0000 (p=nan)
+SLG vs SL      : n=10 cr diff=+0.0068 (p=0.3517)  surge diff=+0.0000 (p=nan)
+SLG vs window  : n=10 cr diff=+0.0116 (p=0.2424)  surge diff=+0.0000 (p=nan)
+SLG vs lstm    : n=10 cr diff=-0.0063 (p=0.3529)  surge diff=+0.0000 (p=nan)
+SLG vs attn    : n=10 cr diff=+0.0119 (p=0.1975)  surge diff=+0.0000 (p=nan)

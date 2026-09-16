@@ -1,0 +1,31 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Ali A. AL-Bakhrani, Zichuan Xu, Mohammad S. Obaidat, Mingchu Li,
+Qiufen Xia, Zhongwei Li, Zhen Feng
+
+The following materials are licensed under the Creative Commons Attribution 4.0
+International License:
+
+  - the record files in the repository root (R1b_confirmatory_record.txt,
+    R1b_confirmatory_record.utf8.txt, R0_stochastic_record.txt,
+    R0_stochastic_record.utf8.txt, R1b_confirmatory_greedy_record.txt, G1_RECORD.json,
+    G1_RECORD.md, RANDOM_FLOOR.json);
+  - everything in records/, including records/README.md;
+  - everything in amendments/;
+  - the pre-registration documents and the erratum (PREREGISTRATION_PHASE_B.md,
+    PREREG_R1B.md, PREREG_AMENDMENT_1.md, PREREG_AMENDMENT_2.md, PREREG_ERRATUM.md);
+  - the audit report and its cold-start log (AUDIT_FINDINGS.md, COLD_START_LOG.md);
+  - the figures in figs/ (PDF files);
+  - every file of the Zenodo deposit that accompanies this release except the source-code
+    archive (checkpoints, training curves, heuristic runs, plots, retention-probe logs,
+    manifests and README_ZENODO.md).
+
+You are free to share and adapt these materials for any purpose, including commercially,
+provided you give appropriate credit, provide a link to the license, and indicate if
+changes were made.
+
+The full legal code is available at:
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+The source code and its documentation, including the source-code archive in the Zenodo record,
+are licensed separately under the MIT License (see LICENSE).

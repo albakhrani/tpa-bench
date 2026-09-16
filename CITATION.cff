@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: "If you use TPA-Bench, its records or its checkpoints, please cite the article listed under preferred-citation."
+type: software
+title: "TPA-Bench: An Oracle-Gated Benchmark for Anticipatory Resource Management in UAV-Assisted Mobile Edge Computing"
+version: 1.1.0
+doi: 10.5281/zenodo.22795522
+date-released: 2026-09-16
+repository-code: "https://github.com/albakhrani/tpa-bench"
+license: MIT
+authors:
+  - family-names: AL-Bakhrani
+    given-names: Ali A.
+    affiliation: "School of Software Technology, Dalian University of Technology, Dalian 116024, China; Albaydha University, Albaydha, Yemen"
+  - family-names: Xu
+    given-names: Zichuan
+    affiliation: "School of Software Technology, Dalian University of Technology, Dalian 116024, China"
+  - family-names: Obaidat
+    given-names: Mohammad S.
+    affiliation: "King Abdullah II School of Information Technology, The University of Jordan, Amman 11942, Jordan; School of Computer and Communication Engineering, University of Science and Technology Beijing, Beijing 100083, China; Department of Computational Intelligence, School of Computing, SRM University, Kattankulathur 603203, India; School of Engineering, Amity University, Noida 201301, India"
+  - family-names: Li
+    given-names: Mingchu
+    affiliation: "School of Software Technology, Dalian University of Technology, Dalian 116024, China; School of Computer and Information Engineering, Jiangxi Normal University, Nanchang, Jiangxi, China"
+  - family-names: Xia
+    given-names: Qiufen
+    affiliation: "International School of Information Science and Engineering, Dalian University of Technology, Dalian 116024, China; Key Laboratory for Ubiquitous Network and Service Software of Liaoning Province, Dalian 116024, China"
+  - family-names: Li
+    given-names: Zhongwei
+    affiliation: "School of Software Technology, Dalian University of Technology, Dalian 116024, China"
+  - family-names: Feng
+    given-names: Zhen
+    affiliation: "Jinan Inspur Data Technology Co., Ltd., Jinan, Shandong, China"
+preferred-citation:
+  type: article
+  title: "TPA-Bench: An Oracle-Gated Benchmark for Anticipatory Resource Management in UAV-Assisted Mobile Edge Computing"
+  journal: "Computer Networks"
+  status: submitted
+  year: 2026
+  authors:
+    - family-names: AL-Bakhrani
+      given-names: Ali A.
+    - family-names: Xu
+      given-names: Zichuan
+    - family-names: Obaidat
+      given-names: Mohammad S.
+    - family-names: Li
+      given-names: Mingchu
+    - family-names: Xia
+      given-names: Qiufen
+    - family-names: Li
+      given-names: Zhongwei
+    - family-names: Feng
+      given-names: Zhen

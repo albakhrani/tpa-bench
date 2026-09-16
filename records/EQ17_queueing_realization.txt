@@ -1,0 +1,44 @@
+records/EQ17_queueing_realization.txt (written 2026-09-15; review minor 7; Step 5)
+
+ONE LINE: The released scheduler realizes queueing delay by event-driven, slot-by-slot simulation of
+per-UAV task lists (env.py:197-235), not by the closed form 1/(mu*eta - lambda_eff): every task waits
+in its UAV's queue, all compute-ready tasks are served concurrently under weighted processor sharing
+(Eq. 60 weights, env.py:208-214), a task completes when its remaining cycles reach zero and expires when
+the slot reaches its deadline (env.py:225-235), and the recorded delay is the measured sojourn
+(completion slot minus birth slot, env.py:230). No expression of the form 1/(mu - lambda) exists in
+env.py, memory.py, agent.py or heuristic.py.
+
+Supporting code (env.py, frozen; quoted 2026-09-15):
+  env.py:128   self.queues = [[] for _ in range(self.M)]                       per-UAV queues
+  env.py:185   if self.rng.rand() < self.zone_rate(zi[i], self.t):             Bernoulli arrival per device per slot
+  env.py:190-196   task dict appended to self.queues[assign[i]] with s (bits), c (cycles), phi,
+               dl = self.t + (randint(4,6) if urgent else randint(3,11)), pr, born = self.t, u = urgent
+  env.py:197   # --- serve queues: transmit then compute; Eq.(60)-(62) priority split ---
+  env.py:206-207   n_tx = sum(1 for tk in q if tk['s'] > 0);  share = 1.0 / max(n_tx, 1)   equal bandwidth share
+  env.py:208-214   ready = [k for k, tk in enumerate(q) if tk['s'] <= 0]          # CPU only among compute-ready tasks
+               wr = np.array([aT * q[k]['pr'] + aM + aD * math.exp(-(q[k]['dl'] - self.t) /
+                              max(q[k]['dl'] - q[k]['born'], 1)) for k in ready])  # Eq.(60)
+               w[ready] = wr / wr.sum()
+  env.py:218   tk['s'] -= self.rate(tk['i'], j, share) * self.DT      # Eq.(15)   per-slot transmission decrement
+  env.py:220-222   f = w[k] * self.F_MAX * self.eta[j]  # Eq.(41),(62);  dc = min(c*phi, f*DT)/phi  # Eq.(16);  tk['c'] -= dc
+  env.py:225-235   keep = []; for tk in q:
+                   if tk['c'] <= 0: self.stats['done'] += 1; ...; self.stats['delay'].append(self.t - tk['born'] + 1)  # Eq.(14) chain
+                   elif self.t >= tk['dl']: self.stats['viol'] += 1
+                   else: keep.append(tk)
+               self.queues[j] = keep
+  env.py:256   delay = float(np.mean(s['delay'])) if s['delay'] else float(self.T)          mean measured sojourn
+  tests.py:28-31   conservation test "done+viol+queued == generated" and "delays >= 1 slot" pin this discipline.
+  Reference policies pass prio_mix = ones (heuristic.py:33; oracle_gate.py:29), so their Eq. 60 weights
+  reduce to pr + 1 + exp(...).
+
+Grep for a closed form: '1.0 /' occurs only at env.py:104 (LoS probability), env.py:107 (path loss),
+env.py:207 (bandwidth share); 'mu' only as memory.py:34 (short-term buffer mean) and agent.py:55,67
+(Gaussian head); 'lambda_eff' / 'lam' / 'M/M' / 'Little' / 'wait' / 'service': no hits.
+
+Note for the cloud (manuscript vs code, current Phase A zip): model_section_casdc.tex:199 states "the
+queueing delay is approximated by the M/M/1 mean sojourn time under the system load" and :200-203 give
+T^queue_ij(t) = 1/(mu_j(t) eta_j(t) - lambda^j_eff(t)) (eq:queue_delay_enhanced). The code implements no
+closed form: queueing delay is simulated, the discipline is concurrent weighted processor sharing (not
+strict priority order), and Eqs. 15-16 are realized as per-slot decrements (env.py:218,221) rather than
+closed-form quotients. The instantiation paragraph (model_section_casdc.tex:235) lists the released
+simplifications (zeta, chi, T_mem, harvesting) but does not currently list this one.

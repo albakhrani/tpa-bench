@@ -1,0 +1,47 @@
+records/reproduction/NOT_FOUND.txt (written 2026-09-15; review M6 / Q5; Step 4)
+
+RESULT: no logs of two independent re-runs on separate machines exist in the repository. Nothing
+could be copied into this folder, so there is no MANIFEST.sha256. The cloud should weaken the
+Section 7.4 sentence accordingly.
+
+What was searched (read-only, whole tree incl. archive/, tpa_step1_bundle/, submission/,
+zenodo_upload/, all zips): every *.log, *.txt, *.md, *.json; grep for reproduc / re-run / rerun /
+separate machine / second machine / digit / replay / machine / hostname / laptop / workstation /
+identical / bit-for-bit / MD5 / SHA / GPU / CUDA / RTX / GeForce.
+
+Findings
+1. No run, training or evaluation logs are archived at all. AUDIT_FINDINGS.md:564-565 (M18): "no
+   training logs are archived (run_campaign.py:25 does not capture stdout; no *.log files exist)".
+   Among the tracked and pre-existing files the only *.log files are LaTeX build logs (search run 2026-09-15
+   12:16; the gitignored bc_only/logs/ and ext_*/logs/ written later in this session by the post hoc runs are
+   not re-runs of the records). Tracked record-like files are only:
+   G1_RECORD.json/.md, R0_stochastic_record.txt (+ .utf8.txt), R1b_confirmatory_record.txt
+   (+ .utf8.txt), R1b_confirmatory_greedy_record.txt. zenodo_upload/tpa_bench_v1.0_artifacts.zip
+   holds 222 .pt + 248 .json + 4 .png and no .txt/.log/.md.
+2. No second machine is identified anywhere. The only host descriptions: COLD_START_LOG.md:9 "Host:
+   Windows 11 Home, Python 3.12.10, no GPU assumed (CPU-only torch wheel)"; requirements.txt:2,4
+   "Python 3.12.10 on Windows 11" / "the records were produced with torch 2.13.0+cu126".
+3. The only other-environment test is not a record reproduction: COLD_START_LOG.md (2026-08-11) ran
+   tests.py (28/28), a 30-episode small-scale training and a 1-seed small evaluation in a fresh CPU
+   venv on the same Windows 11 host (:56, :62, :76-77); it never evaluated the Table-V records, and
+   AUDIT_FINDINGS.md:540-541 states the CPU path "can never regenerate the stochastic records exactly".
+4. The .utf8.txt record copies are byte-level transcodings of the UTF-16 originals (identical values),
+   not second runs. R1b_confirmatory_greedy_record.txt (2026-09-07) is a different protocol (greedy),
+   not a reproduction of the stochastic record.
+5. What the audit's "forensic replay" actually was (same host as the records, evaluation-side only):
+   AUDIT_FINDINGS.md:3-4 (auditor, 2026-08-11), :13 ("Probes ran in a scratchpad outside the
+   repository"), :262-278 (C7: heuristic rows of both records reproduced at 4 decimals only with
+   scored=3; policy row none seed0 R1b reproduces 0.5489/0.2233 exactly), :539-540 (M15: that row is
+   bit-exact on CUDA, 0.5517/0.2260 on CPU), :241-243 (C6: final vs _best checkpoint for that seed),
+   :679-680 (heuristic row bit-exact from source), :197-199 (G1 record-suite row reproduced),
+   :140 (published t-statistics re-derived from the record values). It re-trained nothing and did not
+   re-evaluate all 140 policy rows.
+6. Provenance of the manuscript sentence: it first appears in paper_inputs/DRAFT_v2_audit_corrected.md
+   :221-222 (2026-08-20) without a source; the forensic-revision bundle marked it
+   "[TO CONFIRM: by whom]" (CLAUDE_CODE_HANDOVER.md:44; CHANGELOG_forensic_revision.md:35); the local
+   session left it as an author-owned placeholder (commit 21766cc); the 2026-09-15 zip
+   (sections/sec7_discussion.tex:80-81) reads "reproduced digit-for-digit by two re-runs on separate
+   machines and by the audit's independent replay" with the marker removed and still no source.
+7. Two audit facts bearing on the claim: AUDIT_FINDINGS.md:570-571 "train.py sets no cudnn determinism
+   flags, so GPU training was never certifiably bit-deterministic to begin with"; :537-540 (M15) the
+   stochastic records are device-class dependent (CUDA bit-exact, CPU differs by ~0.003).
