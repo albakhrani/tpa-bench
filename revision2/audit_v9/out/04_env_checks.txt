@@ -1,0 +1,40 @@
+== (a) random-policy floor, protocol of random_floor.py (worlds 5000-5009, 1 warm-up + 3 scored) ==
+   random policy: overall 0.2059, urgent 0.1127
+== (b) nearest-UAV heuristic in R0 and R1b on worlds 5000-5009 (1 warm-up + 3 scored) ==
+   R0: overall 0.5333, urgent 0.0000, urgent share of generated tasks 0.000
+   R1b: overall 0.5358, urgent 0.2571, urgent share of generated tasks 0.250
+== (c) overlap of the two events ==
+   analytic: 21/121 = 0.1736 (herald 2 starts before surge 1 ends)
+   calibration worlds 11000-11099, 4 episodes each: overlap 75/400 = 0.188; same zone for both events 37/400 = 0.092; in overlapping episodes surge_state() hides event 2 for 1 to 6 slots (mean 2.6)
+   three-event variant (phase0b_design.py): spacing s = (T-D_H-GAP-T_SURGE-8)//2
+     gap 30: s = 58; heralds at 8, 66, 124 with jitter -3..0; lead+surge = 76; next herald starts 15 to 21 slots before the previous surge ends; last surge ends by slot 200
+     gap 22: s = 62; heralds at 8, 70, 132 with jitter -3..0; lead+surge = 68; next herald starts 3 to 9 slots before the previous surge ends; last surge ends by slot 200
+== (d) exploration reach (same generator and seed as p0c_exploration_reach.py) ==
+   sigma=0.3012; displacement p50 55.0, p90 99.3, p99 139.1, max 196.0 m
+   UAV start grid (x,y): [(625, 625), (1875, 625), (3125, 625), (4375, 625), (625, 1875), (1875, 1875), (3125, 1875), (4375, 1875), (625, 3125), (1875, 3125)]
+   zone 0 centre (833, 833): nearest 295 m, 2nd 1062, 3rd 1062, 4th 1473; slots at 25 m/s for 2nd/3rd: 42/42
+   zone 1 centre (2500, 833): nearest 659 m, 2nd 659, 3rd 1215, 4th 1215; slots at 25 m/s for 2nd/3rd: 26/49
+   zone 2 centre (4166, 833): nearest 295 m, 2nd 1062, 3rd 1062, 4th 1473; slots at 25 m/s for 2nd/3rd: 42/42
+   zone 3 centre (833, 2500): nearest 659 m, 2nd 659, 3rd 1215, 4th 1215; slots at 25 m/s for 2nd/3rd: 26/49
+   zone 4 centre (2500, 2500): nearest 884 m, 2nd 884, 3rd 884, 4th 1976; slots at 25 m/s for 2nd/3rd: 35/35
+   zone 5 centre (4166, 2500): nearest 659 m, 2nd 1215, 3rd 1887, 4th 2145; slots at 25 m/s for 2nd/3rd: 49/75
+   zone 6 centre (833, 4166): nearest 1062 m, 2nd 1473, 3rd 2301, 4th 2517; slots at 25 m/s for 2nd/3rd: 59/92
+   zone 7 centre (2500, 4166): nearest 1215 m, 2nd 2145, 3rd 2375, 4th 2375; slots at 25 m/s for 2nd/3rd: 86/95
+   zone 8 centre (4166, 4166): nearest 2301 m, 2nd 2517, 3rd 2517, 4th 3241; slots at 25 m/s for 2nd/3rd: 101/101
+   distance of 2nd and 3rd nearest UAV to heralded zone centre: p10 659, p50 1215, p90 2517 m (n=1600); share within 900 m (reachable in 36 slots): 0.21; within 873 m: 0.11
+== (e) kinematics from rest, unit-norm command along one axis, a_max 8 m/s per slot ==
+   distance after 4, 5, 6, 21, 36 slots: [73.0, 98.0, 123.0, 498.0, 873.0]  (text upper bounds: 100, 125, 150, 525, 900)
+   a command of (1,1,0) gives a horizontal speed of 35.4 m/s because limits are per axis
+== (f) can the battery floor ever be reached? ==
+   E0 = 23040.0, floor 5.0; worst-case net motion drain per slot (all three axes at v_max, max acceleration) = 65.85; over T=200: 13170 < 23035; largest possible computation energy per UAV and slot = 2.7e-17 units
+   energy term of the reward for one UAV at 25 m/s: 0.3 * 18.75/(30*10) = 0.01875 per slot; hover baseline 0.3*20/300 = 0.020
+   stress run (random full-speed commands on all axes, 2 episodes): min battery 15634, min eta 1.0
+== (g) registered (dynamic) oracle: when does it start to move for each event? ==
+   two events, gap 30, 30 worlds x 4 episodes: event 2 hidden from the oracle in 24/120 episodes, delay 1-6 slots
+   three events, gap 30: event 2 becomes visible to surge_state() 15 to 21 slots after its herald onset (mean 18.2) of a lead of 36
+   three events, gap 30: event 3 becomes visible to surge_state() 16 to 20 slots after its herald onset (mean 18.1) of a lead of 36
+   three events, gap 22: event 2 becomes visible to surge_state() 3 to 9 slots after its herald onset (mean 6.2) of a lead of 28
+   three events, gap 22: event 3 becomes visible to surge_state() 4 to 8 slots after its herald onset (mean 6.1) of a lead of 28
+== (h) fixed-set policies with return (phase0b_design.py): dispatched sets ==
+   k=2: copy reproduces the original rewards: True; second event, 160 episodes: oracle and reactive dispatch different UAV sets in 31 (0.19); oracle set is not ranks 2..k+1 (a UAV used for event 1 is skipped) in 66 (0.41); distance of the "home" of event-2 UAVs from a grid start point: max 0.0 m
+   k=3: copy reproduces the original rewards: True; second event, 160 episodes: oracle and reactive dispatch different UAV sets in 52 (0.33); oracle set is not ranks 2..k+1 (a UAV used for event 1 is skipped) in 104 (0.65); distance of the "home" of event-2 UAVs from a grid start point: max 0.0 m

@@ -1,0 +1,35 @@
+{
+ "started": "2026-12-07T13:56:19",
+ "teacher": "heuristic",
+ "gamma": 0.99,
+ "bc_steps": 2,
+ "bc_vel_weight": 1.0,
+ "bc_ce_weight": 1.0,
+ "train_args": [
+  "--config",
+  "none_priv",
+  "--seed",
+  "1",
+  "--scale",
+  "tableV",
+  "--regime",
+  "R1b",
+  "--bc_init",
+  "40",
+  "--episodes",
+  "1000",
+  "--anchor_v",
+  "0.05"
+ ],
+ "torch": "2.13.0+cu126",
+ "cuda": true,
+ "sha256": {
+  "train.py": "1e341662caf2be130fc84de1e6387fb09dc8ef76dfc03e7694a88ecbbc40cbd3",
+  "agent.py": "89eaeef50b17644b9a10532512a8d48f2c14bbe2784b62a1210a5c42b44f8c1a",
+  "env.py": "437077fd70131fd689fb877934a9d20625b68478dbf27fdaa376a7745dc126cc",
+  "memory.py": "4f22db5ef79d25f7415b30f75ac5c956642c246b9045ba69c21b26f29f48f508",
+  "ext_privileged.py": "7e10d596d57f2475e118b8342f7dcb3d999e1c64c6c1f5fa7a155c02087b2a0e",
+  "pc_train.py": "92259e511b69daa3e741508bdbda0144cf5c65e13078803b19859c0930621892",
+  "pc_teacher.py": "ba571ed46e5fd4110d1a5f7a37223c552bfea52474f8b97c0053633969a8e616"
+ }
+}

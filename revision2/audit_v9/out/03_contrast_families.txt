@@ -1,0 +1,22 @@
+--- six contrasts X minus none (urgent-task completion, paired by seed) ---
+  S      -none: mean -0.0080 hw 0.0107 CI [-0.0186, +0.0027]  (reverse-direction upper bound +0.0186)  MDE80 0.0149  p=0.1257
+  SL     -none: mean -0.0075 hw 0.0070 CI [-0.0144, -0.0005]  (reverse-direction upper bound +0.0144)  MDE80 0.0097  p=0.0378
+  SLG    -none: mean -0.0087 hw 0.0076 CI [-0.0163, -0.0010]  (reverse-direction upper bound +0.0163)  MDE80 0.0106  p=0.0301
+  window -none: mean -0.0041 hw 0.0111 CI [-0.0151, +0.0070]  (reverse-direction upper bound +0.0151)  MDE80 0.0154  p=0.4260
+  lstm   -none: mean -0.0040 hw 0.0081 CI [-0.0121, +0.0041]  (reverse-direction upper bound +0.0121)  MDE80 0.0113  p=0.2921
+  attn   -none: mean -0.0046 hw 0.0093 CI [-0.0139, +0.0047]  (reverse-direction upper bound +0.0139)  MDE80 0.0129  p=0.2928
+  half-widths 0.0070 to 0.0111; largest upper bound of X-none: +0.0070; largest upper bound of none-X: +0.0186; MDE80 0.0097 to 0.0154; Holm min p*6 = 0.180
+--- six contrasts X minus SLG (urgent-task completion, paired by seed) ---
+  none   -SLG: mean +0.0087 hw 0.0076 CI [+0.0010, +0.0163]  (reverse-direction upper bound -0.0010)  MDE80 0.0106  p=0.0301
+  S      -SLG: mean +0.0007 hw 0.0121 CI [-0.0114, +0.0128]  (reverse-direction upper bound +0.0114)  MDE80 0.0168  p=0.8999
+  SL     -SLG: mean +0.0012 hw 0.0074 CI [-0.0063, +0.0086]  (reverse-direction upper bound +0.0063)  MDE80 0.0103  p=0.7300
+  window -SLG: mean +0.0046 hw 0.0137 CI [-0.0091, +0.0183]  (reverse-direction upper bound +0.0091)  MDE80 0.0190  p=0.4692
+  lstm   -SLG: mean +0.0046 hw 0.0090 CI [-0.0044, +0.0137]  (reverse-direction upper bound +0.0044)  MDE80 0.0126  p=0.2756
+  attn   -SLG: mean +0.0041 hw 0.0090 CI [-0.0049, +0.0131]  (reverse-direction upper bound +0.0049)  MDE80 0.0125  p=0.3343
+  half-widths 0.0074 to 0.0137; largest upper bound of X-SLG: +0.0183; largest upper bound of SLG-X: +0.0114; MDE80 0.0103 to 0.0190; Holm min p*6 = 0.180
+ratios of stronger-oracle foresight bound 0.0615 and estimate 0.0688 to MDE:
+  MDE 0.0097-0.0154: bound/MDE = 4.0 to 6.3; estimate/MDE = 4.5 to 7.1
+  MDE 0.0106-0.0192: bound/MDE = 3.2 to 5.8; estimate/MDE = 3.6 to 6.5
+largest difference between method means: overall 0.0075  urgent 0.0087
+  pitfall gap 0.14: ratio to 0.0075 = 19x, to 0.0087 = 16x
+  pitfall gap 0.23: ratio to 0.0075 = 31x, to 0.0087 = 26x

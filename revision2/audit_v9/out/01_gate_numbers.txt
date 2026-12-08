@@ -1,0 +1,161 @@
+=== 200-world gate (registered oracle), P0_gate_cal ===
+gap30/200w: n=200 blind=0.2210 (ub1s 0.2303) dA=+0.0701 [0.0628,0.0774] lb1s=0.0639 dF=+0.0324 [0.0268,0.0381] lb1s=0.0277 react-blind=+0.0376 [0.0333,0.0420] share_F=0.463 overall=+0.0112 ; halfwidth dA=0.0073 dF=0.0056
+   first 100 worlds only:
+gap30/first100: n=100 blind=0.2179 (ub1s 0.2314) dA=+0.0701 [0.0602,0.0800] lb1s=0.0618 dF=+0.0344 [0.0269,0.0420] lb1s=0.0281 react-blind=+0.0357 [0.0296,0.0418] share_F=0.491 overall=+0.0145 ; halfwidth dA=0.0099 dF=0.0076
+=== gap sweep (100 worlds per gap) ===
+gap0: n=100 blind=0.2083 (ub1s 0.2219) dA=+0.0462 [0.0393,0.0531] lb1s=0.0404 dF=+0.0078 [0.0059,0.0096] lb1s=0.0062 react-blind=+0.0384 [0.0323,0.0445] share_F=0.168 overall=+0.0106 ; halfwidth dA=0.0069 dF=0.0019
+gap8: n=100 blind=0.2148 (ub1s 0.2283) dA=+0.0565 [0.0492,0.0639] lb1s=0.0504 dF=+0.0179 [0.0143,0.0214] lb1s=0.0149 react-blind=+0.0387 [0.0331,0.0442] share_F=0.316 overall=+0.0132 ; halfwidth dA=0.0074 dF=0.0035
+gap16: n=100 blind=0.2161 (ub1s 0.2298) dA=+0.0654 [0.0571,0.0737] lb1s=0.0585 dF=+0.0253 [0.0201,0.0304] lb1s=0.0210 react-blind=+0.0402 [0.0346,0.0458] share_F=0.386 overall=+0.0139 ; halfwidth dA=0.0083 dF=0.0051
+gap24: n=100 blind=0.2159 (ub1s 0.2294) dA=+0.0698 [0.0609,0.0787] lb1s=0.0623 dF=+0.0307 [0.0240,0.0373] lb1s=0.0251 react-blind=+0.0391 [0.0336,0.0446] share_F=0.440 overall=+0.0151 ; halfwidth dA=0.0089 dF=0.0066
+gap30: n=100 blind=0.2179 (ub1s 0.2314) dA=+0.0701 [0.0602,0.0800] lb1s=0.0618 dF=+0.0344 [0.0269,0.0420] lb1s=0.0281 react-blind=+0.0357 [0.0296,0.0418] share_F=0.491 overall=+0.0145 ; halfwidth dA=0.0099 dF=0.0076
+gap36: n=100 blind=0.2146 (ub1s 0.2280) dA=+0.0748 [0.0654,0.0842] lb1s=0.0669 dF=+0.0355 [0.0277,0.0432] lb1s=0.0290 react-blind=+0.0393 [0.0335,0.0451] share_F=0.474 overall=+0.0151 ; halfwidth dA=0.0094 dF=0.0077
+gap48: n=100 blind=0.2159 (ub1s 0.2292) dA=+0.0810 [0.0712,0.0908] lb1s=0.0728 dF=+0.0418 [0.0337,0.0498] lb1s=0.0350 react-blind=+0.0392 [0.0336,0.0449] share_F=0.516 overall=+0.0163 ; halfwidth dA=0.0098 dF=0.0081
+=== scoring worlds check 5000-5009 ===
+w5000-5009: n=10 blind=0.2571 (ub1s 0.3098) dA=+0.0417 [0.0168,0.0666] lb1s=0.0215 dF=+0.0214 [-0.0049,0.0477] lb1s=0.0001 react-blind=+0.0203 [-0.0014,0.0420] share_F=0.513 overall=-0.0143 ; halfwidth dA=0.0249 dF=0.0263
+   overall cr blind/oracle: 0.5358 0.5215  urgent blind/react/oracle: 0.2571 0.2774 0.2988
+   per-world dA: [ 0.049  0.017  0.058 -0.024  0.059  0.039  0.01   0.05   0.053  0.106]
+=== S1 / S2 / S4 records (100 worlds) ===
+S1_dyn_k2 [k=2 dynamic ret=0 gap=30 h=0.55 ev=2 script=c220e9e7]: n=100 blind=0.2179 (ub1s 0.2314) dA=+0.0701 [0.0602,0.0800] lb1s=0.0618 dF=+0.0344 [0.0269,0.0420] lb1s=0.0281 react-blind=+0.0357 [0.0296,0.0418] share_F=0.491 overall=+0.0145 ; halfwidth dA=0.0099 dF=0.0076
+     window objective oracle g=0.95: -0.066 [-0.249,0.116] (tail=0)
+S1_dyn_k3 [k=3 dynamic ret=0 gap=30 h=0.55 ev=2 script=c220e9e7]: n=100 blind=0.2179 (ub1s 0.2314) dA=+0.1094 [0.0982,0.1206] lb1s=0.1000 dF=+0.0611 [0.0519,0.0702] lb1s=0.0534 react-blind=+0.0483 [0.0411,0.0556] share_F=0.558 overall=+0.0067 ; halfwidth dA=0.0112 dF=0.0092
+     window objective oracle g=0.95: -0.563 [-0.771,-0.355] (tail=0)
+S1_dyn_k4 [k=4 dynamic ret=0 gap=30 h=0.55 ev=2 script=c220e9e7]: n=100 blind=0.2179 (ub1s 0.2314) dA=+0.1475 [0.1364,0.1586] lb1s=0.1382 dF=+0.0925 [0.0833,0.1016] lb1s=0.0848 react-blind=+0.0550 [0.0474,0.0627] share_F=0.627 overall=-0.0044 ; halfwidth dA=0.0111 dF=0.0091
+     window objective oracle g=0.95: -1.127 [-1.380,-0.873] (tail=0)
+S1_fix_k2_ret0 [k=2 fixed ret=0 gap=30 h=0.55 ev=2 script=c220e9e7]: n=100 blind=0.2179 (ub1s 0.2314) dA=+0.0736 [0.0638,0.0835] lb1s=0.0654 dF=+0.0401 [0.0327,0.0475] lb1s=0.0339 react-blind=+0.0335 [0.0269,0.0401] share_F=0.545 overall=+0.0202 ; halfwidth dA=0.0099 dF=0.0074
+     window objective oracle g=0.95: +0.144 [-0.035,0.324] (tail=0)
+S1_fix_k2_ret1 [k=2 fixed ret=1 gap=30 h=0.55 ev=2 script=c220e9e7]: n=100 blind=0.2179 (ub1s 0.2314) dA=+0.0920 [0.0821,0.1018] lb1s=0.0837 dF=+0.0462 [0.0378,0.0546] lb1s=0.0392 react-blind=+0.0457 [0.0398,0.0517] share_F=0.503 overall=+0.0291 ; halfwidth dA=0.0098 dF=0.0084
+     window objective oracle g=0.95: +0.043 [-0.113,0.200] (tail=30)
+S1_fix_k3_ret0 [k=3 fixed ret=0 gap=30 h=0.55 ev=2 script=c220e9e7]: n=100 blind=0.2179 (ub1s 0.2314) dA=+0.1195 [0.1081,0.1309] lb1s=0.1100 dF=+0.0705 [0.0620,0.0791] lb1s=0.0634 react-blind=+0.0490 [0.0415,0.0564] share_F=0.590 overall=+0.0156 ; halfwidth dA=0.0114 dF=0.0086
+     window objective oracle g=0.95: -0.291 [-0.519,-0.063] (tail=0)
+S1_fix_k3_ret1 [k=3 fixed ret=1 gap=30 h=0.55 ev=2 script=c220e9e7]: n=100 blind=0.2179 (ub1s 0.2314) dA=+0.1314 [0.1215,0.1413] lb1s=0.1231 dF=+0.0688 [0.0601,0.0775] lb1s=0.0615 react-blind=+0.0626 [0.0562,0.0691] share_F=0.523 overall=+0.0287 ; halfwidth dA=0.0099 dF=0.0087
+     window objective oracle g=0.95: -0.527 [-0.720,-0.334] (tail=30)
+S1_fix_k4_ret0 [k=4 fixed ret=0 gap=30 h=0.55 ev=2 script=c220e9e7]: n=100 blind=0.2179 (ub1s 0.2314) dA=+0.1578 [0.1463,0.1694] lb1s=0.1481 dF=+0.1004 [0.0916,0.1091] lb1s=0.0931 react-blind=+0.0574 [0.0495,0.0653] share_F=0.636 overall=+0.0024 ; halfwidth dA=0.0115 dF=0.0087
+     window objective oracle g=0.95: -0.898 [-1.169,-0.628] (tail=0)
+S1_fix_k4_ret1 [k=4 fixed ret=1 gap=30 h=0.55 ev=2 script=c220e9e7]: n=100 blind=0.2179 (ub1s 0.2314) dA=+0.1590 [0.1484,0.1696] lb1s=0.1502 dF=+0.0928 [0.0839,0.1017] lb1s=0.0853 react-blind=+0.0662 [0.0600,0.0725] share_F=0.584 overall=+0.0215 ; halfwidth dA=0.0106 dF=0.0089
+     window objective oracle g=0.95: -1.247 [-1.485,-1.010] (tail=30)
+S2_k2_ret1_ev2_gap22_h0.55 [k=2 fixed ret=1 gap=22 h=0.55 ev=2 script=58f4b1f4]: n=100 blind=0.2147 (ub1s 0.2285) dA=+0.0883 [0.0798,0.0968] lb1s=0.0812 dF=+0.0392 [0.0326,0.0458] lb1s=0.0337 react-blind=+0.0491 [0.0432,0.0550] share_F=0.444 overall=+0.0266 ; halfwidth dA=0.0085 dF=0.0066
+     window objective oracle g=0.95: +0.003 [-0.116,0.121] (tail=30)
+S2_k2_ret1_ev2_gap22_h0.7 [k=2 fixed ret=1 gap=22 h=0.7 ev=2 script=58f4b1f4]: n=100 blind=0.2160 (ub1s 0.2295) dA=+0.0863 [0.0783,0.0943] lb1s=0.0796 dF=+0.0372 [0.0310,0.0434] lb1s=0.0320 react-blind=+0.0491 [0.0433,0.0549] share_F=0.431 overall=+0.0267 ; halfwidth dA=0.0080 dF=0.0062
+     window objective oracle g=0.95: -0.015 [-0.129,0.099] (tail=30)
+S2_k2_ret1_ev2_gap30_h0.55 [k=2 fixed ret=1 gap=30 h=0.55 ev=2 script=58f4b1f4]: n=100 blind=0.2179 (ub1s 0.2314) dA=+0.0920 [0.0821,0.1018] lb1s=0.0837 dF=+0.0462 [0.0378,0.0546] lb1s=0.0392 react-blind=+0.0457 [0.0398,0.0517] share_F=0.503 overall=+0.0291 ; halfwidth dA=0.0098 dF=0.0084
+     window objective oracle g=0.95: +0.043 [-0.113,0.200] (tail=30)
+S2_k2_ret1_ev2_gap30_h0.7 [k=2 fixed ret=1 gap=30 h=0.7 ev=2 script=58f4b1f4]: n=100 blind=0.2159 (ub1s 0.2296) dA=+0.0956 [0.0866,0.1046] lb1s=0.0880 dF=+0.0467 [0.0390,0.0544] lb1s=0.0402 react-blind=+0.0489 [0.0431,0.0546] share_F=0.489 overall=+0.0296 ; halfwidth dA=0.0090 dF=0.0077
+     window objective oracle g=0.95: +0.012 [-0.135,0.159] (tail=30)
+S2_k2_ret1_ev3_gap22_h0.55 [k=2 fixed ret=1 gap=22 h=0.55 ev=3 script=58f4b1f4]: n=100 blind=0.2121 (ub1s 0.2232) dA=+0.0761 [0.0690,0.0833] lb1s=0.0701 dF=+0.0374 [0.0320,0.0427] lb1s=0.0329 react-blind=+0.0387 [0.0346,0.0429] share_F=0.491 overall=+0.0303 ; halfwidth dA=0.0072 dF=0.0054
+     herald onset ranges per event: [(5, 8), (67, 70), (129, 132)]
+     window objective oracle g=0.95: +1.255 [1.006,1.504] (tail=30)
+S2_k2_ret1_ev3_gap22_h0.7 [k=2 fixed ret=1 gap=22 h=0.7 ev=3 script=58f4b1f4]: n=100 blind=0.2102 (ub1s 0.2207) dA=+0.0780 [0.0707,0.0854] lb1s=0.0719 dF=+0.0382 [0.0327,0.0437] lb1s=0.0336 react-blind=+0.0398 [0.0359,0.0438] share_F=0.489 overall=+0.0303 ; halfwidth dA=0.0073 dF=0.0055
+     herald onset ranges per event: [(5, 8), (67, 70), (129, 132)]
+     window objective oracle g=0.95: +1.272 [1.038,1.506] (tail=30)
+S2_k2_ret1_ev3_gap30_h0.55 [k=2 fixed ret=1 gap=30 h=0.55 ev=3 script=58f4b1f4]: n=100 blind=0.2125 (ub1s 0.2234) dA=+0.0857 [0.0779,0.0935] lb1s=0.0791 dF=+0.0502 [0.0438,0.0566] lb1s=0.0449 react-blind=+0.0355 [0.0312,0.0398] share_F=0.586 overall=+0.0340 ; halfwidth dA=0.0078 dF=0.0064
+     herald onset ranges per event: [(5, 8), (63, 66), (121, 124)]
+     window objective oracle g=0.95: +2.216 [1.860,2.573] (tail=30)
+S2_k2_ret1_ev3_gap30_h0.7 [k=2 fixed ret=1 gap=30 h=0.7 ev=3 script=58f4b1f4]: n=100 blind=0.2100 (ub1s 0.2208) dA=+0.0876 [0.0797,0.0956] lb1s=0.0810 dF=+0.0493 [0.0427,0.0559] lb1s=0.0438 react-blind=+0.0384 [0.0344,0.0423] share_F=0.562 overall=+0.0335 ; halfwidth dA=0.0079 dF=0.0066
+     herald onset ranges per event: [(5, 8), (63, 66), (121, 124)]
+     window objective oracle g=0.95: +2.245 [1.900,2.590] (tail=30)
+S2_k3_ret1_ev2_gap22_h0.55 [k=3 fixed ret=1 gap=22 h=0.55 ev=2 script=58f4b1f4]: n=100 blind=0.2147 (ub1s 0.2285) dA=+0.1271 [0.1181,0.1362] lb1s=0.1196 dF=+0.0623 [0.0552,0.0694] lb1s=0.0564 react-blind=+0.0648 [0.0585,0.0712] share_F=0.490 overall=+0.0280 ; halfwidth dA=0.0090 dF=0.0071
+     window objective oracle g=0.95: -0.425 [-0.562,-0.288] (tail=30)
+S2_k3_ret1_ev2_gap22_h0.7 [k=3 fixed ret=1 gap=22 h=0.7 ev=2 script=58f4b1f4]: n=100 blind=0.2160 (ub1s 0.2295) dA=+0.1254 [0.1168,0.1340] lb1s=0.1182 dF=+0.0610 [0.0541,0.0678] lb1s=0.0552 react-blind=+0.0645 [0.0582,0.0707] share_F=0.486 overall=+0.0281 ; halfwidth dA=0.0086 dF=0.0069
+     window objective oracle g=0.95: -0.435 [-0.566,-0.304] (tail=30)
+S2_k3_ret1_ev2_gap30_h0.55 [k=3 fixed ret=1 gap=30 h=0.55 ev=2 script=58f4b1f4]: n=100 blind=0.2179 (ub1s 0.2314) dA=+0.1314 [0.1215,0.1413] lb1s=0.1231 dF=+0.0688 [0.0601,0.0775] lb1s=0.0615 react-blind=+0.0626 [0.0562,0.0691] share_F=0.523 overall=+0.0287 ; halfwidth dA=0.0099 dF=0.0087
+     window objective oracle g=0.95: -0.527 [-0.720,-0.334] (tail=30)
+S2_k3_ret1_ev2_gap30_h0.7 [k=3 fixed ret=1 gap=30 h=0.7 ev=2 script=58f4b1f4]: n=100 blind=0.2159 (ub1s 0.2296) dA=+0.1344 [0.1249,0.1438] lb1s=0.1264 dF=+0.0707 [0.0621,0.0793] lb1s=0.0635 react-blind=+0.0637 [0.0575,0.0699] share_F=0.526 overall=+0.0287 ; halfwidth dA=0.0095 dF=0.0086
+     window objective oracle g=0.95: -0.530 [-0.708,-0.352] (tail=30)
+S2_k3_ret1_ev3_gap22_h0.55 [k=3 fixed ret=1 gap=22 h=0.55 ev=3 script=58f4b1f4]: n=100 blind=0.2121 (ub1s 0.2232) dA=+0.1007 [0.0929,0.1086] lb1s=0.0942 dF=+0.0555 [0.0490,0.0619] lb1s=0.0500 react-blind=+0.0453 [0.0408,0.0498] share_F=0.550 overall=+0.0242 ; halfwidth dA=0.0078 dF=0.0065
+     herald onset ranges per event: [(5, 8), (67, 70), (129, 132)]
+     window objective oracle g=0.95: +0.739 [0.484,0.995] (tail=30)
+S2_k3_ret1_ev3_gap22_h0.7 [k=3 fixed ret=1 gap=22 h=0.7 ev=3 script=58f4b1f4]: n=100 blind=0.2102 (ub1s 0.2207) dA=+0.1016 [0.0934,0.1098] lb1s=0.0948 dF=+0.0547 [0.0478,0.0616] lb1s=0.0489 react-blind=+0.0469 [0.0425,0.0513] share_F=0.538 overall=+0.0240 ; halfwidth dA=0.0082 dF=0.0069
+     herald onset ranges per event: [(5, 8), (67, 70), (129, 132)]
+     window objective oracle g=0.95: +0.717 [0.465,0.969] (tail=30)
+S2_k3_ret1_ev3_gap30_h0.55 [k=3 fixed ret=1 gap=30 h=0.55 ev=3 script=58f4b1f4]: n=100 blind=0.2125 (ub1s 0.2234) dA=+0.1110 [0.1020,0.1200] lb1s=0.1034 dF=+0.0690 [0.0608,0.0771] lb1s=0.0621 react-blind=+0.0420 [0.0375,0.0466] share_F=0.621 overall=+0.0241 ; halfwidth dA=0.0090 dF=0.0082
+     herald onset ranges per event: [(5, 8), (63, 66), (121, 124)]
+     window objective oracle g=0.95: +1.847 [1.461,2.234] (tail=30)
+S2_k3_ret1_ev3_gap30_h0.7 [k=3 fixed ret=1 gap=30 h=0.7 ev=3 script=58f4b1f4]: n=100 blind=0.2100 (ub1s 0.2208) dA=+0.1122 [0.1035,0.1209] lb1s=0.1049 dF=+0.0680 [0.0601,0.0759] lb1s=0.0613 react-blind=+0.0443 [0.0401,0.0484] share_F=0.606 overall=+0.0236 ; halfwidth dA=0.0087 dF=0.0079
+     herald onset ranges per event: [(5, 8), (63, 66), (121, 124)]
+     window objective oracle g=0.95: +1.869 [1.513,2.225] (tail=30)
+S4_archived_oracle_ev2_gap22_h0.55 [k=2 dynamic ret=0 gap=22 h=0.55 ev=2 script=58f4b1f4]: n=100 blind=0.2147 (ub1s 0.2285) dA=+0.0702 [0.0611,0.0794] lb1s=0.0626 dF=+0.0313 [0.0251,0.0375] lb1s=0.0261 react-blind=+0.0389 [0.0330,0.0448] share_F=0.446 overall=+0.0155 ; halfwidth dA=0.0092 dF=0.0062
+     window objective oracle g=0.95: -0.075 [-0.235,0.085] (tail=0)
+S4_archived_oracle_ev2_gap22_h0.7 [k=2 dynamic ret=0 gap=22 h=0.7 ev=2 script=58f4b1f4]: n=100 blind=0.2160 (ub1s 0.2295) dA=+0.0690 [0.0600,0.0779] lb1s=0.0614 dF=+0.0303 [0.0240,0.0367] lb1s=0.0250 react-blind=+0.0386 [0.0330,0.0442] share_F=0.440 overall=+0.0152 ; halfwidth dA=0.0090 dF=0.0063
+     window objective oracle g=0.95: -0.097 [-0.259,0.065] (tail=0)
+S4_archived_oracle_ev2_gap30_h0.7 [k=2 dynamic ret=0 gap=30 h=0.7 ev=2 script=58f4b1f4]: n=100 blind=0.2159 (ub1s 0.2296) dA=+0.0702 [0.0606,0.0797] lb1s=0.0622 dF=+0.0301 [0.0226,0.0377] lb1s=0.0238 react-blind=+0.0400 [0.0343,0.0458] share_F=0.429 overall=+0.0142 ; halfwidth dA=0.0095 dF=0.0075
+     window objective oracle g=0.95: -0.108 [-0.291,0.074] (tail=0)
+S4_archived_oracle_ev3_gap22_h0.55 [k=2 dynamic ret=0 gap=22 h=0.55 ev=3 script=58f4b1f4]: n=100 blind=0.2121 (ub1s 0.2232) dA=+0.0559 [0.0481,0.0638] lb1s=0.0494 dF=+0.0284 [0.0232,0.0336] lb1s=0.0241 react-blind=+0.0275 [0.0226,0.0324] share_F=0.508 overall=+0.0134 ; halfwidth dA=0.0078 dF=0.0052
+     herald onset ranges per event: [(5, 8), (67, 70), (129, 132)]
+     window objective oracle g=0.95: +1.023 [0.726,1.321] (tail=0)
+S4_archived_oracle_ev3_gap22_h0.7 [k=2 dynamic ret=0 gap=22 h=0.7 ev=3 script=58f4b1f4]: n=100 blind=0.2102 (ub1s 0.2207) dA=+0.0572 [0.0492,0.0651] lb1s=0.0505 dF=+0.0284 [0.0232,0.0337] lb1s=0.0240 react-blind=+0.0287 [0.0242,0.0333] share_F=0.497 overall=+0.0133 ; halfwidth dA=0.0079 dF=0.0053
+     herald onset ranges per event: [(5, 8), (67, 70), (129, 132)]
+     window objective oracle g=0.95: +1.033 [0.734,1.332] (tail=0)
+S4_archived_oracle_ev3_gap30_h0.55 [k=2 dynamic ret=0 gap=30 h=0.55 ev=3 script=58f4b1f4]: n=100 blind=0.2125 (ub1s 0.2234) dA=+0.0516 [0.0437,0.0595] lb1s=0.0450 dF=+0.0252 [0.0200,0.0304] lb1s=0.0209 react-blind=+0.0264 [0.0215,0.0312] share_F=0.489 overall=+0.0115 ; halfwidth dA=0.0079 dF=0.0052
+     herald onset ranges per event: [(5, 8), (63, 66), (121, 124)]
+     window objective oracle g=0.95: +1.361 [0.977,1.745] (tail=0)
+S4_archived_oracle_ev3_gap30_h0.7 [k=2 dynamic ret=0 gap=30 h=0.7 ev=3 script=58f4b1f4]: n=100 blind=0.2100 (ub1s 0.2208) dA=+0.0539 [0.0460,0.0618] lb1s=0.0473 dF=+0.0266 [0.0214,0.0318] lb1s=0.0222 react-blind=+0.0273 [0.0230,0.0316] share_F=0.493 overall=+0.0110 ; halfwidth dA=0.0079 dF=0.0052
+     herald onset ranges per event: [(5, 8), (63, 66), (121, 124)]
+     window objective oracle g=0.95: +1.390 [1.038,1.743] (tail=0)
+=== S3 isolated objective values (100 worlds) ===
+S3_value_k2_ret1_ev2_gap22_h0.55.json k=2 ev=2 gap=22 h=0.55
+   g=0.95: Vo=+0.278 [+0.187,+0.370] lb1s=+0.202 | Vr=+0.213 [+0.172,+0.253] | Phi=+0.066 [-0.008,+0.139] hw=0.074 lb1s=+0.004
+   g=0.97: Vo=+1.356 [+1.125,+1.586] lb1s=+1.163 | Vr=+0.642 [+0.525,+0.759] | Phi=+0.714 [+0.542,+0.886] hw=0.172 lb1s=+0.570
+   g=0.99: Vo=+4.296 [+3.664,+4.928] lb1s=+3.767 | Vr=+1.810 [+1.462,+2.158] | Phi=+2.486 [+2.042,+2.929] hw=0.443 lb1s=+2.115
+   g=0.995: Vo=+5.568 [+4.740,+6.395] lb1s=+4.875 | Vr=+2.303 [+1.841,+2.764] | Phi=+3.265 [+2.692,+3.838] hw=0.573 lb1s=+2.785
+   g=1.0: Vo=+7.135 [+6.041,+8.230] lb1s=+6.220 | Vr=+2.894 [+2.279,+3.509] | Phi=+4.241 [+3.491,+4.992] hw=0.751 lb1s=+3.613
+     event 0: Phi(0.95) = +0.056 [-0.050,+0.163]
+     event 1: Phi(0.95) = +0.075 [-0.029,+0.180]
+S3_value_k2_ret1_ev2_gap30_h0.55.json k=2 ev=2 gap=30 h=0.55
+   g=0.95: Vo=+0.036 [-0.036,+0.109] lb1s=-0.025 | Vr=+0.127 [+0.101,+0.153] | Phi=-0.091 [-0.157,-0.026] hw=0.066 lb1s=-0.146
+   g=0.97: Vo=+0.998 [+0.793,+1.202] lb1s=+0.827 | Vr=+0.458 [+0.369,+0.548] | Phi=+0.539 [+0.367,+0.712] hw=0.172 lb1s=+0.395
+   g=0.99: Vo=+4.179 [+3.528,+4.829] lb1s=+3.635 | Vr=+1.535 [+1.216,+1.855] | Phi=+2.644 [+2.131,+3.156] hw=0.512 lb1s=+2.215
+   g=0.995: Vo=+5.697 [+4.812,+6.583] lb1s=+4.956 | Vr=+2.041 [+1.599,+2.483] | Phi=+3.656 [+2.970,+4.343] hw=0.686 lb1s=+3.082
+   g=1.0: Vo=+7.654 [+6.436,+8.872] lb1s=+6.635 | Vr=+2.686 [+2.071,+3.301] | Phi=+4.968 [+4.037,+5.899] hw=0.931 lb1s=+4.189
+     event 0: Phi(0.95) = -0.109 [-0.211,-0.007]
+     event 1: Phi(0.95) = -0.073 [-0.176,+0.030]
+S3_value_k2_ret1_ev2_gap30_h0.7.json k=2 ev=2 gap=30 h=0.7
+   g=0.95: Vo=+0.063 [-0.010,+0.137] lb1s=+0.002 | Vr=+0.144 [+0.118,+0.170] | Phi=-0.081 [-0.145,-0.017] hw=0.064 lb1s=-0.134
+   g=0.97: Vo=+1.083 [+0.875,+1.290] lb1s=+0.909 | Vr=+0.516 [+0.426,+0.605] | Phi=+0.567 [+0.401,+0.733] hw=0.166 lb1s=+0.428
+   g=0.99: Vo=+4.483 [+3.835,+5.130] lb1s=+3.941 | Vr=+1.730 [+1.409,+2.050] | Phi=+2.753 [+2.273,+3.233] hw=0.480 lb1s=+2.351
+   g=0.995: Vo=+6.125 [+5.250,+7.000] lb1s=+5.392 | Vr=+2.306 [+1.861,+2.751] | Phi=+3.819 [+3.181,+4.456] hw=0.638 lb1s=+3.285
+   g=1.0: Vo=+8.263 [+7.070,+9.456] lb1s=+7.265 | Vr=+3.046 [+2.426,+3.666] | Phi=+5.217 [+4.362,+6.072] hw=0.855 lb1s=+4.501
+     event 0: Phi(0.95) = -0.111 [-0.208,-0.014]
+     event 1: Phi(0.95) = -0.051 [-0.145,+0.043]
+S3_value_k2_ret1_ev3_gap30_h0.55.json k=2 ev=3 gap=30 h=0.55
+   g=0.95: Vo=-0.057 [-0.139,+0.024] lb1s=-0.125 | Vr=+0.108 [+0.087,+0.128] | Phi=-0.165 [-0.240,-0.090] hw=0.075 lb1s=-0.228
+   g=0.97: Vo=+0.841 [+0.639,+1.042] lb1s=+0.672 | Vr=+0.385 [+0.312,+0.458] | Phi=+0.456 [+0.279,+0.632] hw=0.176 lb1s=+0.308
+   g=0.99: Vo=+3.856 [+3.238,+4.474] lb1s=+3.339 | Vr=+1.230 [+0.961,+1.500] | Phi=+2.626 [+2.111,+3.140] hw=0.514 lb1s=+2.195
+   g=0.995: Vo=+5.297 [+4.455,+6.139] lb1s=+4.592 | Vr=+1.593 [+1.213,+1.974] | Phi=+3.704 [+3.013,+4.394] hw=0.691 lb1s=+3.126
+   g=1.0: Vo=+7.158 [+5.995,+8.321] lb1s=+6.184 | Vr=+2.019 [+1.476,+2.562] | Phi=+5.139 [+4.200,+6.078] hw=0.939 lb1s=+4.354
+     event 0: Phi(0.95) = -0.123 [-0.223,-0.023]
+     event 1: Phi(0.95) = -0.247 [-0.360,-0.135]
+     event 2: Phi(0.95) = -0.125 [-0.253,+0.003]
+S3_value_k2_ret1_ev3_gap30_h0.7.json k=2 ev=3 gap=30 h=0.7
+   g=0.95: Vo=-0.018 [-0.093,+0.058] lb1s=-0.081 | Vr=+0.125 [+0.106,+0.145] | Phi=-0.143 [-0.213,-0.073] hw=0.070 lb1s=-0.201
+   g=0.97: Vo=+0.940 [+0.747,+1.133] lb1s=+0.778 | Vr=+0.444 [+0.377,+0.511] | Phi=+0.495 [+0.326,+0.665] hw=0.170 lb1s=+0.353
+   g=0.99: Vo=+4.109 [+3.515,+4.702] lb1s=+3.612 | Vr=+1.424 [+1.182,+1.667] | Phi=+2.684 [+2.181,+3.188] hw=0.504 lb1s=+2.263
+   g=0.995: Vo=+5.611 [+4.804,+6.417] lb1s=+4.936 | Vr=+1.851 [+1.511,+2.191] | Phi=+3.760 [+3.082,+4.438] hw=0.678 lb1s=+3.192
+   g=1.0: Vo=+7.539 [+6.429,+8.648] lb1s=+6.610 | Vr=+2.358 [+1.875,+2.840] | Phi=+5.181 [+4.257,+6.105] hw=0.924 lb1s=+4.408
+     event 0: Phi(0.95) = -0.118 [-0.220,-0.017]
+     event 1: Phi(0.95) = -0.229 [-0.345,-0.112]
+     event 2: Phi(0.95) = -0.082 [-0.212,+0.048]
+S3_value_k3_ret1_ev2_gap30_h0.55.json k=3 ev=2 gap=30 h=0.55
+   g=0.95: Vo=-0.101 [-0.187,-0.015] lb1s=-0.173 | Vr=+0.168 [+0.140,+0.195] | Phi=-0.268 [-0.349,-0.188] hw=0.080 lb1s=-0.336
+   g=0.97: Vo=+1.051 [+0.809,+1.293] lb1s=+0.848 | Vr=+0.613 [+0.517,+0.709] | Phi=+0.438 [+0.223,+0.653] hw=0.215 lb1s=+0.258
+   g=0.99: Vo=+4.710 [+3.930,+5.491] lb1s=+4.057 | Vr=+2.048 [+1.706,+2.391] | Phi=+2.662 [+2.002,+3.322] hw=0.660 lb1s=+2.110
+   g=0.995: Vo=+6.351 [+5.282,+7.421] lb1s=+5.456 | Vr=+2.710 [+2.236,+3.184] | Phi=+3.641 [+2.748,+4.535] hw=0.894 lb1s=+2.894
+   g=1.0: Vo=+8.350 [+6.865,+9.835] lb1s=+7.108 | Vr=+3.538 [+2.880,+4.197] | Phi=+4.812 [+3.583,+6.040] hw=1.228 lb1s=+3.784
+     event 0: Phi(0.95) = -0.318 [-0.434,-0.201]
+     event 1: Phi(0.95) = -0.219 [-0.340,-0.099]
+S3_value_k3_ret1_ev2_gap30_h0.7.json k=3 ev=2 gap=30 h=0.7
+   g=0.95: Vo=-0.077 [-0.161,+0.007] lb1s=-0.148 | Vr=+0.183 [+0.155,+0.212] | Phi=-0.260 [-0.337,-0.184] hw=0.077 lb1s=-0.325
+   g=0.97: Vo=+1.121 [+0.885,+1.358] lb1s=+0.923 | Vr=+0.666 [+0.569,+0.763] | Phi=+0.455 [+0.251,+0.659] hw=0.204 lb1s=+0.284
+   g=0.99: Vo=+4.974 [+4.221,+5.727] lb1s=+4.344 | Vr=+2.229 [+1.884,+2.573] | Phi=+2.745 [+2.131,+3.359] hw=0.614 lb1s=+2.231
+   g=0.995: Vo=+6.735 [+5.707,+7.762] lb1s=+5.874 | Vr=+2.953 [+2.476,+3.430] | Phi=+3.782 [+2.955,+4.608] hw=0.827 lb1s=+3.090
+   g=1.0: Vo=+8.921 [+7.500,+10.343] lb1s=+7.732 | Vr=+3.863 [+3.200,+4.527] | Phi=+5.058 [+3.929,+6.186] hw=1.129 lb1s=+4.113
+     event 0: Phi(0.95) = -0.315 [-0.432,-0.199]
+     event 1: Phi(0.95) = -0.205 [-0.312,-0.099]
+S3_value_k3_ret1_ev3_gap30_h0.55.json k=3 ev=3 gap=30 h=0.55
+   g=0.95: Vo=-0.268 [-0.364,-0.172] lb1s=-0.348 | Vr=+0.153 [+0.130,+0.176] | Phi=-0.420 [-0.514,-0.327] hw=0.094 lb1s=-0.499
+   g=0.97: Vo=+0.706 [+0.466,+0.946] lb1s=+0.505 | Vr=+0.552 [+0.473,+0.631] | Phi=+0.154 [-0.074,+0.382] hw=0.228 lb1s=-0.037
+   g=0.99: Vo=+3.706 [+2.940,+4.473] lb1s=+3.065 | Vr=+1.754 [+1.465,+2.043] | Phi=+1.953 [+1.259,+2.646] hw=0.694 lb1s=+1.372
+   g=0.995: Vo=+4.957 [+3.893,+6.021] lb1s=+4.067 | Vr=+2.258 [+1.849,+2.667] | Phi=+2.699 [+1.752,+3.646] hw=0.947 lb1s=+1.906
+   g=1.0: Vo=+6.374 [+4.869,+7.879] lb1s=+5.114 | Vr=+2.837 [+2.248,+3.425] | Phi=+3.537 [+2.224,+4.851] hw=1.314 lb1s=+2.438
+     event 0: Phi(0.95) = -0.328 [-0.444,-0.212]
+     event 1: Phi(0.95) = -0.523 [-0.669,-0.377]
+     event 2: Phi(0.95) = -0.410 [-0.582,-0.238]

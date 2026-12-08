@@ -1,0 +1,32 @@
+DESCRIPTIVE STATISTICS (scoring worlds 5000-5009, stochastic mode, seeds 0-4; 95% CI over seeds, t with 4 df)
+references (deterministic scripted policies): heuristic: urgent 0.2571 overall 0.5358 lead approach 0 m | reactive: urgent 0.3170 overall 0.5426 lead approach 39 m | teacher: urgent 0.3524 overall 0.5401 lead approach 794 m
+
+FINAL CHECKPOINTS
+  H95     urgent 0.2100 [0.1985, 0.2215]  overall 0.4914 [0.4485, 0.5342]  lead approach -75 [-124, -25] m  top3 181 m  share of teacher headroom -0.49
+  H99     urgent 0.2172 [0.2055, 0.2289]  overall 0.4790 [0.4337, 0.5243]  lead approach -29 [-64, 6] m  top3 141 m  share of teacher headroom -0.42
+  OBC_L3  urgent 0.3062 [0.2859, 0.3266]  overall 0.4801 [0.4470, 0.5132]  lead approach 390 [335, 445] m  top3 428 m  share of teacher headroom 0.52
+  O95     urgent 0.3029 [0.2748, 0.3311]  overall 0.4851 [0.4423, 0.5278]  lead approach 313 [271, 354] m  top3 400 m  share of teacher headroom 0.48
+  O99     urgent 0.2953 [0.2690, 0.3217]  overall 0.4676 [0.4163, 0.5188]  lead approach 328 [283, 373] m  top3 413 m  share of teacher headroom 0.40
+
+SELECTED CHECKPOINTS
+  H95     urgent 0.2257 [0.2158, 0.2356]  overall 0.5051 [0.4587, 0.5516]  lead approach -57 [-89, -26] m  top3 163 m  share of teacher headroom -0.33
+  H99     urgent 0.2143 [0.2048, 0.2239]  overall 0.4906 [0.4668, 0.5145]  lead approach -40 [-65, -14] m  top3 123 m  share of teacher headroom -0.45
+  O95     urgent 0.3024 [0.2707, 0.3341]  overall 0.4801 [0.4422, 0.5180]  lead approach 335 [270, 400] m  top3 416 m  share of teacher headroom 0.48
+  O99     urgent 0.3037 [0.2840, 0.3234]  overall 0.4823 [0.4439, 0.5208]  lead approach 369 [309, 429] m  top3 424 m  share of teacher headroom 0.49
+
+DIFFERENCES (final checkpoints; mean [95% CI])
+  O99 - heuristic, urgent                    +0.0382 [+0.0118, +0.0645]
+  O95 - heuristic, urgent                    +0.0458 [+0.0177, +0.0739]
+  OBC_L3 - heuristic, urgent                 +0.0491 [+0.0287, +0.0695]
+  H99 - heuristic, urgent                    -0.0399 [-0.0516, -0.0282]
+  H95 - heuristic, urgent                    -0.0472 [-0.0586, -0.0357]
+  O99 - O95 paired, urgent                   -0.0076 [-0.0158, +0.0006]
+  H99 - H95 paired, urgent                   +0.0072 [-0.0129, +0.0274]
+  O99 - heuristic, overall                   -0.0682 [-0.1195, -0.0170]
+  O95 - heuristic, overall                   -0.0508 [-0.0935, -0.0081]
+  OBC_L3 - heuristic, overall                -0.0557 [-0.0888, -0.0226]
+  H99 - heuristic, overall                   -0.0568 [-0.1021, -0.0115]
+  O99 - O95 paired, overall                  -0.0175 [-0.0413, +0.0063]
+  O99 - O95 paired, lead approach (m)        +15 [-16, +47]
+  O99 - OBC_L3 paired, lead approach (m)     -62 [-90, -33]
+  O95 - OBC_L3 paired, lead approach (m)     -77 [-103, -51]

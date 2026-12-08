@@ -1,0 +1,11 @@
+OPEN-LOOP DIAGNOSIS of arm OBC_L1 (teacher states, calibration worlds 11100-11104, 2 episodes each; 2000 states)
+  targets before tanh: 'go' samples 2757 (mean |target| 1.51); 'hold' samples 30880 (mean |target| 0.110)
+  loss of the constant prediction 0 (velocity MSE over all 3 axes): 0.1987
+  seed 0: velocity MSE 0.2012 (go 2.430, hold 0.1332)
+           mean of the network's mean along the target direction on 'go' samples: -0.026 (teacher 1.51); mean |mean| on 'hold' samples: 0.041
+           effect of the privileged one-hot: mean |mu(with) - mu(without)| on 'go' samples 0.010; correlation(mu, target) on 'go' -0.158
+           first-layer weight norm per input: privileged 3.153, other inputs 1.760
+  seed 1: velocity MSE 0.1995 (go 2.140, hold 0.1526)
+           mean of the network's mean along the target direction on 'go' samples: +0.077 (teacher 1.51); mean |mean| on 'hold' samples: 0.078
+           effect of the privileged one-hot: mean |mu(with) - mu(without)| on 'go' samples 0.016; correlation(mu, target) on 'go' +0.302
+           first-layer weight norm per input: privileged 2.961, other inputs 1.728

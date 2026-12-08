@@ -1,0 +1,5 @@
+MANIPULATION CHECK, BC level 2 (BC-only clones, seeds [0, 1], calibration worlds 11100-11119, stochastic mode)
+  heuristic urgent 0.2206 | teacher urgent 0.3509 (headroom +0.1303) | teacher lead approach 773 m
+  clone urgent per seed [0.2326, 0.2207]  mean 0.2267  -> share of headroom 0.05 (threshold 0.33)
+  clone lead approach per seed [79.0, 31.0] m  mean 55 m -> share 0.07 (threshold 0.50)
+  RESULT: FAIL: repeat the check with the next level

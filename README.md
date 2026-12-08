@@ -369,7 +369,16 @@ suite (environment seeds 0-9; blind heuristic 0.204, oracle 0.295). Register the
 seeds before the runs, and check retention with `ext_probe.py`. To submit a result, open an issue in
 this repository with the record file printed by `evaluate.py` and the list of seeds.
 
-## 12. Citation and license
+## 12. Analyses added after v1.1.0
+
+The folder `revision2/` contains analyses made after the archived campaign, all post hoc: scripted
+gates on calibration worlds with a reactive reference policy and an interval rule, nine oracle
+variants, the objective value of one isolated maneuver, the exploration reach, the re-scoring of
+the final checkpoints, scripts that recompute the numbers of the article, and a controlled training
+experiment with its dated plan and records. See `revision2/README.md`. The released code in the
+repository root is unchanged.
+
+## 13. Citation and license
 
 Please cite the article (metadata in `CITATION.cff`):
 

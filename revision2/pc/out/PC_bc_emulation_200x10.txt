@@ -1,0 +1,9 @@
+BC ep0: mse=0.0714
+BC ep50: mse=0.0320
+BC ep100: mse=0.0275
+BC ep150: mse=0.0320
+BC ep199: mse=0.0394
+heuristic  urgent 0.2072  overall 0.5473
+teacher    urgent 0.3282  overall 0.5822
+clone      urgent 0.3165  overall 0.5874
+clone captures 0.90 of the teacher's anticipation headroom (bc_init=200, bc_steps=10)

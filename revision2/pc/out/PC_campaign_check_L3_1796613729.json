@@ -1,0 +1,38 @@
+{
+ "stage": "check",
+ "level": 3,
+ "bc_level": {
+  "bc_init": 800,
+  "bc_steps": 10,
+  "vw": 20.0,
+  "cew": 1.0
+ },
+ "arms": {
+  "OBC_L3": {
+   "gamma": 0.95,
+   "episodes": 0,
+   "teacher": "home3",
+   "anchor_v": 0.0,
+   "bc_init": 800,
+   "bc_steps": 10,
+   "vw": 20.0,
+   "cew": 1.0
+  }
+ },
+ "started": "2026-12-07T12:22:09",
+ "ended": "2026-12-07T12:28:20",
+ "runs": [
+  {
+   "arm": "OBC_L3",
+   "seed": 0,
+   "rc": 0,
+   "minutes": 6.2
+  },
+  {
+   "arm": "OBC_L3",
+   "seed": 1,
+   "rc": 0,
+   "minutes": 6.2
+  }
+ ]
+}

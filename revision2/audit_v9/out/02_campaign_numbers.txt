@@ -1,0 +1,135 @@
+===== SELECTED checkpoints, stochastic (R1b_confirmatory_record.txt) (heuristic cr=0.5358, urgent=0.2571) seeds=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+none    overall 0.5007 +- 0.0174 | urgent 0.2248 [0.2189, 0.2307] | one-sample p vs heur (overall) 1.37e-03 | urgent: max seed 0.2403 min 0.2174 one-sample p vs heur (urgent) 6.0e-07
+S       overall 0.5017 +- 0.0086 | urgent 0.2168 [0.2064, 0.2273] | one-sample p vs heur (overall) 9.01e-06 | urgent: max seed 0.2362 min 0.1872 one-sample p vs heur (urgent) 1.1e-05
+SL      overall 0.5021 +- 0.0152 | urgent 0.2173 [0.2106, 0.2240] | one-sample p vs heur (overall) 7.45e-04 | urgent: max seed 0.2322 min 0.2062 one-sample p vs heur (urgent) 3.0e-07
+SLG     overall 0.5038 +- 0.0138 | urgent 0.2161 [0.2087, 0.2235] | one-sample p vs heur (overall) 5.34e-04 | urgent: max seed 0.2240 min 0.1905 one-sample p vs heur (urgent) 5.4e-07
+window  overall 0.4995 +- 0.0199 | urgent 0.2207 [0.2120, 0.2294] | one-sample p vs heur (overall) 2.58e-03 | urgent: max seed 0.2443 min 0.1965 one-sample p vs heur (urgent) 5.8e-06
+lstm    overall 0.5060 +- 0.0188 | urgent 0.2208 [0.2146, 0.2270] | one-sample p vs heur (overall) 5.99e-03 | urgent: max seed 0.2416 min 0.2130 one-sample p vs heur (urgent) 3.3e-07
+attn    overall 0.4985 +- 0.0134 | urgent 0.2202 [0.2115, 0.2289] | one-sample p vs heur (overall) 1.43e-04 | urgent: max seed 0.2458 min 0.2063 one-sample p vs heur (urgent) 5.1e-06
+  Holm (7 tests, overall vs heuristic): ['4.1e-03', '6.3e-05', '3.0e-03', '2.7e-03', '5.2e-03', '6.0e-03', '8.6e-04'] all<0.05: True
+  all runs: n=70 urgent max 0.2458; runs at/above heuristic urgent: 0; method-mean urgent range 0.2161..0.2248; overall range 0.4985..0.5060
+  -- six paired contrasts vs memory-free PPO (urgent) --
+  S      -none: diff -0.0080, 95% half-width 0.0107, CI [-0.0186, +0.0027], t p=0.1257, Holm p=0.503, Wilcoxon W=13 p=0.160, d_z=-0.53, MDE80 approx 0.0148 / nct 0.0149
+  SL     -none: diff -0.0075, 95% half-width 0.0070, CI [-0.0144, -0.0005], t p=0.0378, Holm p=0.189, Wilcoxon W=7 p=0.037, d_z=-0.77, MDE80 approx 0.0097 / nct 0.0097
+  SLG    -none: diff -0.0087, 95% half-width 0.0076, CI [-0.0163, -0.0010], t p=0.0301, Holm p=0.180, Wilcoxon W=7 p=0.037, d_z=-0.81, MDE80 approx 0.0106 / nct 0.0106
+  window -none: diff -0.0041, 95% half-width 0.0111, CI [-0.0151, +0.0070], t p=0.4260, Holm p=0.876, Wilcoxon W=24 p=0.770, d_z=-0.26, MDE80 approx 0.0154 / nct 0.0154
+  lstm   -none: diff -0.0040, 95% half-width 0.0081, CI [-0.0121, +0.0041], t p=0.2921, Holm p=0.876, Wilcoxon W=12 p=0.131, d_z=-0.35, MDE80 approx 0.0113 / nct 0.0113
+  attn   -none: diff -0.0046, 95% half-width 0.0093, CI [-0.0139, +0.0047], t p=0.2928, Holm p=0.876, Wilcoxon W=18 p=0.359, d_z=-0.35, MDE80 approx 0.0129 / nct 0.0129
+  -- six paired contrasts of SLG vs the others (urgent | overall) --
+  SLG-none   : urgent -0.0087 (p=0.0301) | overall +0.0031 (p=0.7357)
+  SLG-S      : urgent -0.0007 (p=0.8999) | overall +0.0021 (p=0.7843)
+  SLG-SL     : urgent -0.0012 (p=0.7300) | overall +0.0017 (p=0.8440)
+  SLG-window : urgent -0.0046 (p=0.4692) | overall +0.0043 (p=0.7143)
+  SLG-lstm   : urgent -0.0046 (p=0.2756) | overall -0.0022 (p=0.8006)
+  SLG-attn   : urgent -0.0041 (p=0.3343) | overall +0.0053 (p=0.5707)
+  pilot gate (seeds 0-2) SLG-none urgent diffs: [-0.0128  0.0005  0.0055] mean -0.0023
+  H2: one third of scoring-world headroom: (0.2988-0.2571)/3 = 0.0139 ; SLG captured fraction (0.2161-0.2571)/0.0417 = -0.98
+  H3: SLG overall 0.5038 vs heuristic 0.5358, shortfall 0.0320 (margin 0.02)
+===== SELECTED, stochastic, WITHOUT reused seeds 0-2 (heuristic cr=0.5358, urgent=0.2571) seeds=[3, 4, 5, 6, 7, 8, 9]
+none    overall 0.4959 +- 0.0176 | urgent 0.2264 [0.2175, 0.2352] | one-sample p vs heur (overall) 1.46e-03 | urgent: max seed 0.2403 min 0.2174 one-sample p vs heur (urgent) 1.4e-04
+S       overall 0.5029 +- 0.0132 | urgent 0.2220 [0.2114, 0.2327] | one-sample p vs heur (overall) 9.00e-04 | urgent: max seed 0.2362 min 0.2061 one-sample p vs heur (urgent) 2.0e-04
+SL      overall 0.5031 +- 0.0192 | urgent 0.2177 [0.2083, 0.2271] | one-sample p vs heur (overall) 5.92e-03 | urgent: max seed 0.2322 min 0.2062 one-sample p vs heur (urgent) 5.1e-05
+SLG     overall 0.5005 +- 0.0198 | urgent 0.2150 [0.2041, 0.2258] | one-sample p vs heur (overall) 4.76e-03 | urgent: max seed 0.2235 min 0.1905 one-sample p vs heur (urgent) 7.8e-05
+window  overall 0.4987 +- 0.0267 | urgent 0.2235 [0.2136, 0.2333] | one-sample p vs heur (overall) 1.45e-02 | urgent: max seed 0.2443 min 0.2089 one-sample p vs heur (urgent) 1.6e-04
+lstm    overall 0.4977 +- 0.0217 | urgent 0.2222 [0.2127, 0.2316] | one-sample p vs heur (overall) 5.13e-03 | urgent: max seed 0.2416 min 0.2130 one-sample p vs heur (urgent) 1.0e-04
+attn    overall 0.4978 +- 0.0189 | urgent 0.2244 [0.2136, 0.2353] | one-sample p vs heur (overall) 2.63e-03 | urgent: max seed 0.2458 min 0.2068 one-sample p vs heur (urgent) 3.2e-04
+  Holm (7 tests, overall vs heuristic): ['8.8e-03', '6.3e-03', '1.9e-02', '1.9e-02', '1.9e-02', '1.9e-02', '1.3e-02'] all<0.05: True
+  all runs: n=49 urgent max 0.2458; runs at/above heuristic urgent: 0; method-mean urgent range 0.2150..0.2264; overall range 0.4959..0.5031
+  -- six paired contrasts vs memory-free PPO (urgent) --
+  S      -none: diff -0.0043, 95% half-width 0.0127, CI [-0.0170, +0.0084], t p=0.4374, Holm p=1.000, Wilcoxon W=9 p=0.469, d_z=-0.31, MDE80 approx 0.0174 / nct 0.0175
+  SL     -none: diff -0.0087, 95% half-width 0.0098, CI [-0.0185, +0.0011], t p=0.0734, Holm p=0.367, Wilcoxon W=3 p=0.078, d_z=-0.82, MDE80 approx 0.0134 / nct 0.0135
+  SLG    -none: diff -0.0114, 95% half-width 0.0097, CI [-0.0211, -0.0017], t p=0.0287, Holm p=0.172, Wilcoxon W=1 p=0.031, d_z=-1.08, MDE80 approx 0.0133 / nct 0.0134
+  window -none: diff -0.0029, 95% half-width 0.0152, CI [-0.0181, +0.0123], t p=0.6588, Holm p=1.000, Wilcoxon W=13 p=0.938, d_z=-0.18, MDE80 approx 0.0208 / nct 0.0209
+  lstm   -none: diff -0.0042, 95% half-width 0.0127, CI [-0.0169, +0.0085], t p=0.4503, Holm p=1.000, Wilcoxon W=7 p=0.297, d_z=-0.31, MDE80 approx 0.0174 / nct 0.0175
+  attn   -none: diff -0.0019, 95% half-width 0.0134, CI [-0.0154, +0.0115], t p=0.7350, Holm p=1.000, Wilcoxon W=12 p=0.812, d_z=-0.13, MDE80 approx 0.0184 / nct 0.0184
+  -- six paired contrasts of SLG vs the others (urgent | overall) --
+  SLG-none   : urgent -0.0114 (p=0.0287) | overall +0.0046 (p=0.6927)
+  SLG-S      : urgent -0.0071 (p=0.1875) | overall -0.0024 (p=0.8215)
+  SLG-SL     : urgent -0.0027 (p=0.4230) | overall -0.0026 (p=0.8257)
+  SLG-window : urgent -0.0085 (p=0.2769) | overall +0.0018 (p=0.9078)
+  SLG-lstm   : urgent -0.0072 (p=0.2252) | overall +0.0028 (p=0.8181)
+  SLG-attn   : urgent -0.0094 (p=0.0496) | overall +0.0027 (p=0.8372)
+===== SELECTED checkpoints, deterministic (greedy record) (heuristic cr=0.5358, urgent=0.2571) seeds=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+none    overall 0.5174 +- 0.0198 | urgent 0.2044 [0.1968, 0.2120] | one-sample p vs heur (overall) 6.51e-02 | urgent: max seed 0.2261 min 0.1915 one-sample p vs heur (urgent) 7.8e-08
+S       overall 0.5173 +- 0.0134 | urgent 0.1985 [0.1836, 0.2135] | one-sample p vs heur (overall) 1.22e-02 | urgent: max seed 0.2320 min 0.1613 one-sample p vs heur (urgent) 9.6e-06
+SL      overall 0.5166 +- 0.0177 | urgent 0.1974 [0.1906, 0.2043] | one-sample p vs heur (overall) 3.64e-02 | urgent: max seed 0.2149 min 0.1833 one-sample p vs heur (urgent) 1.0e-08
+SLG     overall 0.5212 +- 0.0149 | urgent 0.1984 [0.1894, 0.2074] | one-sample p vs heur (overall) 5.33e-02 | urgent: max seed 0.2170 min 0.1745 one-sample p vs heur (urgent) 1.3e-07
+window  overall 0.5099 +- 0.0227 | urgent 0.1976 [0.1854, 0.2098] | one-sample p vs heur (overall) 3.00e-02 | urgent: max seed 0.2351 min 0.1655 one-sample p vs heur (urgent) 1.6e-06
+lstm    overall 0.5215 +- 0.0213 | urgent 0.1990 [0.1891, 0.2089] | one-sample p vs heur (overall) 1.63e-01 | urgent: max seed 0.2249 min 0.1813 one-sample p vs heur (urgent) 3.2e-07
+attn    overall 0.5184 +- 0.0147 | urgent 0.2050 [0.1966, 0.2134] | one-sample p vs heur (overall) 2.54e-02 | urgent: max seed 0.2183 min 0.1854 one-sample p vs heur (urgent) 2.0e-07
+  Holm (7 tests, overall vs heuristic): ['1.6e-01', '8.5e-02', '1.5e-01', '1.6e-01', '1.5e-01', '1.6e-01', '1.5e-01'] all<0.05: False
+  all runs: n=70 urgent max 0.2351; runs at/above heuristic urgent: 0; method-mean urgent range 0.1974..0.2050; overall range 0.5099..0.5215
+  -- six paired contrasts vs memory-free PPO (urgent) --
+  S      -none: diff -0.0059, 95% half-width 0.0156, CI [-0.0214, +0.0097], t p=0.4167, Holm p=1.000, Wilcoxon W=21 p=0.557, d_z=-0.27, MDE80 approx 0.0217 / nct 0.0217
+  SL     -none: diff -0.0070, 95% half-width 0.0107, CI [-0.0177, +0.0037], t p=0.1748, Holm p=1.000, Wilcoxon W=16 p=0.275, d_z=-0.47, MDE80 approx 0.0149 / nct 0.0149
+  SLG    -none: diff -0.0060, 95% half-width 0.0094, CI [-0.0154, +0.0034], t p=0.1844, Holm p=1.000, Wilcoxon W=11 p=0.105, d_z=-0.45, MDE80 approx 0.0131 / nct 0.0131
+  window -none: diff -0.0068, 95% half-width 0.0127, CI [-0.0195, +0.0060], t p=0.2589, Holm p=1.000, Wilcoxon W=16 p=0.275, d_z=-0.38, MDE80 approx 0.0177 / nct 0.0177
+  lstm   -none: diff -0.0054, 95% half-width 0.0116, CI [-0.0170, +0.0062], t p=0.3181, Holm p=1.000, Wilcoxon W=19 p=0.432, d_z=-0.33, MDE80 approx 0.0161 / nct 0.0162
+  attn   -none: diff +0.0006, 95% half-width 0.0110, CI [-0.0104, +0.0117], t p=0.8985, Holm p=1.000, Wilcoxon W=24 p=0.770, d_z=+0.04, MDE80 approx 0.0153 / nct 0.0154
+  -- six paired contrasts of SLG vs the others (urgent | overall) --
+  SLG-none   : urgent -0.0060 (p=0.1844) | overall +0.0038 (p=0.7396)
+  SLG-S      : urgent -0.0001 (p=0.9875) | overall +0.0039 (p=0.6741)
+  SLG-SL     : urgent +0.0010 (p=0.8380) | overall +0.0046 (p=0.6539)
+  SLG-window : urgent +0.0008 (p=0.9091) | overall +0.0113 (p=0.4343)
+  SLG-lstm   : urgent -0.0006 (p=0.9214) | overall -0.0003 (p=0.9780)
+  SLG-attn   : urgent -0.0066 (p=0.2378) | overall +0.0027 (p=0.7864)
+===== FINAL checkpoints, stochastic (P0_rescore_final_stochastic.txt) (heuristic cr=0.5358, urgent=0.2571) seeds=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+none    overall 0.4859 +- 0.0139 | urgent 0.2194 [0.2124, 0.2264] | one-sample p vs heur (overall) 1.94e-05 | urgent: max seed 0.2355 min 0.2038 one-sample p vs heur (urgent) 6.9e-07
+S       overall 0.4929 +- 0.0103 | urgent 0.2159 [0.2074, 0.2244] | one-sample p vs heur (overall) 5.89e-06 | urgent: max seed 0.2358 min 0.1930 one-sample p vs heur (urgent) 1.7e-06
+SL      overall 0.4921 +- 0.0162 | urgent 0.2130 [0.2032, 0.2228] | one-sample p vs heur (overall) 1.80e-04 | urgent: max seed 0.2281 min 0.1830 one-sample p vs heur (urgent) 3.1e-06
+SLG     overall 0.4946 +- 0.0184 | urgent 0.2130 [0.2075, 0.2185] | one-sample p vs heur (overall) 6.73e-04 | urgent: max seed 0.2250 min 0.1997 one-sample p vs heur (urgent) 2.1e-08
+window  overall 0.4842 +- 0.0149 | urgent 0.2138 [0.2093, 0.2182] | one-sample p vs heur (overall) 2.69e-05 | urgent: max seed 0.2232 min 0.2054 one-sample p vs heur (urgent) 4.1e-09
+lstm    overall 0.4939 +- 0.0214 | urgent 0.2169 [0.2103, 0.2234] | one-sample p vs heur (overall) 1.62e-03 | urgent: max seed 0.2291 min 0.1968 one-sample p vs heur (urgent) 2.2e-07
+attn    overall 0.4910 +- 0.0100 | urgent 0.2145 [0.2073, 0.2217] | one-sample p vs heur (overall) 3.20e-06 | urgent: max seed 0.2267 min 0.2012 one-sample p vs heur (urgent) 3.1e-07
+  Holm (7 tests, overall vs heuristic): ['9.7e-05', '3.5e-05', '5.4e-04', '1.3e-03', '1.1e-04', '1.6e-03', '2.2e-05'] all<0.05: True
+  all runs: n=70 urgent max 0.2358; runs at/above heuristic urgent: 0; method-mean urgent range 0.2130..0.2194; overall range 0.4842..0.4946
+  -- six paired contrasts vs memory-free PPO (urgent) --
+  S      -none: diff -0.0035, 95% half-width 0.0079, CI [-0.0114, +0.0044], t p=0.3433, Holm p=0.814, Wilcoxon W=18 p=0.375, d_z=-0.32, MDE80 approx 0.0110 / nct 0.0110
+  SL     -none: diff -0.0064, 95% half-width 0.0095, CI [-0.0158, +0.0031], t p=0.1628, Holm p=0.814, Wilcoxon W=13 p=0.160, d_z=-0.48, MDE80 approx 0.0132 / nct 0.0132
+  SLG    -none: diff -0.0064, 95% half-width 0.0052, CI [-0.0116, -0.0012], t p=0.0213, Holm p=0.128, Wilcoxon W=7 p=0.037, d_z=-0.88, MDE80 approx 0.0072 / nct 0.0072
+  window -none: diff -0.0056, 95% half-width 0.0085, CI [-0.0142, +0.0029], t p=0.1695, Holm p=0.814, Wilcoxon W=15 p=0.232, d_z=-0.47, MDE80 approx 0.0119 / nct 0.0119
+  lstm   -none: diff -0.0025, 95% half-width 0.0083, CI [-0.0109, +0.0058], t p=0.5095, Holm p=0.814, Wilcoxon W=22 p=0.625, d_z=-0.22, MDE80 approx 0.0116 / nct 0.0116
+  attn   -none: diff -0.0049, 95% half-width 0.0088, CI [-0.0137, +0.0039], t p=0.2396, Holm p=0.814, Wilcoxon W=12 p=0.250, d_z=-0.40, MDE80 approx 0.0122 / nct 0.0123
+  -- six paired contrasts of SLG vs the others (urgent | overall) --
+  SLG-none   : urgent -0.0064 (p=0.0213) | overall +0.0086 (p=0.2124)
+  SLG-S      : urgent -0.0029 (p=0.4576) | overall +0.0017 (p=0.8262)
+  SLG-SL     : urgent -0.0000 (p=0.9954) | overall +0.0025 (p=0.7434)
+  SLG-window : urgent -0.0008 (p=0.7944) | overall +0.0104 (p=0.2064)
+  SLG-lstm   : urgent -0.0039 (p=0.2454) | overall +0.0007 (p=0.9383)
+  SLG-attn   : urgent -0.0015 (p=0.6278) | overall +0.0036 (p=0.6871)
+===== FINAL checkpoints, deterministic (heuristic cr=0.5358, urgent=0.2571) seeds=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+none    overall 0.4975 +- 0.0141 | urgent 0.2014 [0.1935, 0.2094] | one-sample p vs heur (overall) 1.65e-04 | urgent: max seed 0.2151 min 0.1824 one-sample p vs heur (urgent) 7.2e-08
+S       overall 0.5066 +- 0.0124 | urgent 0.1973 [0.1829, 0.2117] | one-sample p vs heur (overall) 4.79e-04 | urgent: max seed 0.2288 min 0.1616 one-sample p vs heur (urgent) 6.0e-06
+SL      overall 0.5050 +- 0.0179 | urgent 0.1929 [0.1807, 0.2050] | one-sample p vs heur (overall) 3.59e-03 | urgent: max seed 0.2200 min 0.1564 one-sample p vs heur (urgent) 7.7e-07
+SLG     overall 0.5119 +- 0.0192 | urgent 0.1958 [0.1893, 0.2024] | one-sample p vs heur (overall) 2.01e-02 | urgent: max seed 0.2094 min 0.1770 one-sample p vs heur (urgent) 5.4e-09
+window  overall 0.4940 +- 0.0163 | urgent 0.1936 [0.1870, 0.2003] | one-sample p vs heur (overall) 2.59e-04 | urgent: max seed 0.2078 min 0.1803 one-sample p vs heur (urgent) 4.7e-09
+lstm    overall 0.5080 +- 0.0230 | urgent 0.1987 [0.1911, 0.2063] | one-sample p vs heur (overall) 2.29e-02 | urgent: max seed 0.2106 min 0.1791 one-sample p vs heur (urgent) 3.2e-08
+attn    overall 0.5070 +- 0.0111 | urgent 0.1977 [0.1878, 0.2077] | one-sample p vs heur (overall) 2.43e-04 | urgent: max seed 0.2169 min 0.1780 one-sample p vs heur (urgent) 2.8e-07
+  Holm (7 tests, overall vs heuristic): ['1.2e-03', '1.9e-03', '1.1e-02', '4.0e-02', '1.5e-03', '4.0e-02', '1.5e-03'] all<0.05: True
+  all runs: n=70 urgent max 0.2288; runs at/above heuristic urgent: 0; method-mean urgent range 0.1929..0.2014; overall range 0.4940..0.5119
+  -- six paired contrasts vs memory-free PPO (urgent) --
+  S      -none: diff -0.0041, 95% half-width 0.0103, CI [-0.0144, +0.0061], t p=0.3854, Holm p=1.000, Wilcoxon W=19 p=0.432, d_z=-0.29, MDE80 approx 0.0143 / nct 0.0143
+  SL     -none: diff -0.0086, 95% half-width 0.0110, CI [-0.0196, +0.0024], t p=0.1117, Holm p=0.447, Wilcoxon W=11 p=0.105, d_z=-0.56, MDE80 approx 0.0153 / nct 0.0153
+  SLG    -none: diff -0.0056, 95% half-width 0.0061, CI [-0.0117, +0.0005], t p=0.0684, Holm p=0.342, Wilcoxon W=12 p=0.131, d_z=-0.65, MDE80 approx 0.0085 / nct 0.0085
+  window -none: diff -0.0078, 95% half-width 0.0063, CI [-0.0141, -0.0015], t p=0.0210, Holm p=0.126, Wilcoxon W=5 p=0.020, d_z=-0.88, MDE80 approx 0.0088 / nct 0.0088
+  lstm   -none: diff -0.0027, 95% half-width 0.0067, CI [-0.0094, +0.0039], t p=0.3802, Holm p=1.000, Wilcoxon W=22 p=0.625, d_z=-0.29, MDE80 approx 0.0093 / nct 0.0093
+  attn   -none: diff -0.0037, 95% half-width 0.0123, CI [-0.0160, +0.0086], t p=0.5120, Holm p=1.000, Wilcoxon W=20 p=0.492, d_z=-0.22, MDE80 approx 0.0170 / nct 0.0171
+  -- six paired contrasts of SLG vs the others (urgent | overall) --
+  SLG-none   : urgent -0.0056 (p=0.0684) | overall +0.0144 (p=0.0781)
+  SLG-S      : urgent -0.0015 (p=0.7927) | overall +0.0053 (p=0.5541)
+  SLG-SL     : urgent +0.0030 (p=0.5166) | overall +0.0069 (p=0.4386)
+  SLG-window : urgent +0.0022 (p=0.4433) | overall +0.0179 (p=0.0834)
+  SLG-lstm   : urgent -0.0029 (p=0.2032) | overall +0.0039 (p=0.7081)
+  SLG-attn   : urgent -0.0019 (p=0.6877) | overall +0.0049 (p=0.6134)
+===== final versus selected (stochastic) =====
+none    urgent sel 0.2248 final 0.2194 diff -0.0054 p=0.150 | overall sel 0.5007 final 0.4859 diff -0.0147 | best final seed 0.2355
+S       urgent sel 0.2168 final 0.2159 diff -0.0009 p=0.776 | overall sel 0.5017 final 0.4929 diff -0.0088 | best final seed 0.2358
+SL      urgent sel 0.2173 final 0.2130 diff -0.0043 p=0.322 | overall sel 0.5021 final 0.4921 diff -0.0100 | best final seed 0.2281
+SLG     urgent sel 0.2161 final 0.2130 diff -0.0031 p=0.505 | overall sel 0.5038 final 0.4946 diff -0.0092 | best final seed 0.2250
+window  urgent sel 0.2207 final 0.2138 diff -0.0070 p=0.069 | overall sel 0.4995 final 0.4842 diff -0.0153 | best final seed 0.2232
+lstm    urgent sel 0.2208 final 0.2169 diff -0.0039 p=0.193 | overall sel 0.5060 final 0.4939 diff -0.0122 | best final seed 0.2291
+attn    urgent sel 0.2202 final 0.2145 diff -0.0057 p=0.112 | overall sel 0.4985 final 0.4910 diff -0.0076 | best final seed 0.2267
+all 70: sel 0.2195 final 0.2152 diff -0.0043 paired t p=0.0014; Wilcoxon p=0.0015; identical runs 13; max final 0.2358
+   excluding the 13 runs with identical values: n=57 diff -0.0053 p=0.0013
+   aggregated by seed (n=10): diff -0.0043 p=0.0519
+P0_rescore_parsed.json keys: ['stochastic', 'greedy']

@@ -1,0 +1,3 @@
+scoring worlds, 30 scored episodes, 60 events: per-event capture 0.250 (first 0.167, second 0.333); episodes with no herald captured 17/30 = 0.567; with at least one missed 28/30 = 0.933
+analytic: capture first event 0.182, second 0.545; per-event miss 0.636; no herald captured in an episode 0.372; at least one missed 0.901
+with a 6-slot clock: 1.0 1.0

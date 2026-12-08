@@ -1,0 +1,19 @@
+tab:s_variants 9 rows
+tab:s_levers_reg 8 rows
+tab:s_levers_fix 16 rows
+tab:s_gap 7 rows
+  DIFF gap0 mob2: printed 0.044 record 0.04454
+fig:gap_sweep 14 points
+  DIFF fig gap8 F half-width: printed 0.0036 record 0.00354
+  DIFF fig gap16 F half-width: printed 0.0052 record 0.00513
+  DIFF fig gap24 F half-width: printed 0.0067 record 0.00665
+  DIFF fig gap36 F half-width: printed 0.0078 record 0.00774
+tab:s_objective 40 rows
+main tab:objective 6 rows
+fig:objective 14 points (k=2 then k=3, panel a then b)
+  DIFF fig obj k3 g0.95 mean: printed -0.269 record -0.26848
+  DIFF fig obj k3 g0.95 mean: printed -0.269 record -0.26848
+  DIFF fig obj k3 g0.995 mean: printed 3.642 record 3.64148
+main tab:gates 3 rows
+  DIFF stronger dF2: printed 0.078 record 0.07746
+checked 941 printed numbers; 9 differ

@@ -1,0 +1,32 @@
+{
+ "meta": {
+  "created": "2026-11-24 06:01:06",
+  "host": "vm",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "command": "scripts/p0c_exploration_reach.py --code code --out out0b/P0c_exploration_reach",
+  "env_sha256": "437077fd70131fd689fb877934a9d20625b68478dbf27fdaa376a7745dc126cc",
+  "script_sha256": "707d0953ab6a11834f23ab9e666d0cd011cbc1a0984061cac013e8ced5210c4d",
+  "worlds": "11000-11099"
+ },
+ "summary": {
+  "displacement_m": {
+   "p50": 54.972983231387076,
+   "p90": 99.33502714588386,
+   "p99": 139.06867013321255
+  },
+  "displacement_max_m": 195.95354516940128,
+  "distance_needed_m": {
+   "p10": 658.8078458684124,
+   "p50": 1214.7816447594375,
+   "p90": 2517.3012444988694
+  },
+  "fraction_rollouts_reaching_p10_needed": 0.0,
+  "n_rollouts": 20000,
+  "n_distances": 1600,
+  "lead_slots": 36,
+  "sigma": 0.3011942119122021,
+  "vmax": 25.0,
+  "amax": 8.0
+ }
+}

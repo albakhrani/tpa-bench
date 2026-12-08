@@ -1,0 +1,136 @@
+{
+ "stage": "main",
+ "level": 3,
+ "bc_level": {
+  "bc_init": 800,
+  "bc_steps": 10,
+  "vw": 20.0,
+  "cew": 1.0
+ },
+ "arms": {
+  "H99": {
+   "gamma": 0.99,
+   "episodes": 1000,
+   "teacher": "heuristic",
+   "bc_init": 40,
+   "bc_steps": 2,
+   "vw": 1.0,
+   "cew": 1.0,
+   "anchor_v": 0.05
+  },
+  "O99": {
+   "gamma": 0.99,
+   "episodes": 1000,
+   "teacher": "home3",
+   "anchor_v": 0.0,
+   "bc_init": 800,
+   "bc_steps": 10,
+   "vw": 20.0,
+   "cew": 1.0
+  },
+  "O95": {
+   "gamma": 0.95,
+   "episodes": 1000,
+   "teacher": "home3",
+   "anchor_v": 0.0,
+   "bc_init": 800,
+   "bc_steps": 10,
+   "vw": 20.0,
+   "cew": 1.0
+  }
+ },
+ "started": "2026-12-07T13:33:30",
+ "ended": "2026-12-07T17:56:40",
+ "runs": [
+  {
+   "arm": "H99",
+   "seed": 0,
+   "rc": 0,
+   "minutes": 22.6
+  },
+  {
+   "arm": "O99",
+   "seed": 0,
+   "rc": 0,
+   "minutes": 29.6
+  },
+  {
+   "arm": "O95",
+   "seed": 0,
+   "rc": 0,
+   "minutes": 29.7
+  },
+  {
+   "arm": "H99",
+   "seed": 1,
+   "rc": 0,
+   "minutes": 22.5
+  },
+  {
+   "arm": "O99",
+   "seed": 1,
+   "rc": 0,
+   "minutes": 29.5
+  },
+  {
+   "arm": "O95",
+   "seed": 1,
+   "rc": 0,
+   "minutes": 29.6
+  },
+  {
+   "arm": "H99",
+   "seed": 2,
+   "rc": 0,
+   "minutes": 22.3
+  },
+  {
+   "arm": "O99",
+   "seed": 2,
+   "rc": 0,
+   "minutes": 30.1
+  },
+  {
+   "arm": "O95",
+   "seed": 2,
+   "rc": 0,
+   "minutes": 30.0
+  },
+  {
+   "arm": "H99",
+   "seed": 3,
+   "rc": 0,
+   "minutes": 23.2
+  },
+  {
+   "arm": "O99",
+   "seed": 3,
+   "rc": 0,
+   "minutes": 29.1
+  },
+  {
+   "arm": "O95",
+   "seed": 3,
+   "rc": 0,
+   "minutes": 29.1
+  },
+  {
+   "arm": "H99",
+   "seed": 4,
+   "rc": 0,
+   "minutes": 22.4
+  },
+  {
+   "arm": "O99",
+   "seed": 4,
+   "rc": 0,
+   "minutes": 25.7
+  },
+  {
+   "arm": "O95",
+   "seed": 4,
+   "rc": 0,
+   "minutes": 25.7
+  }
+ ]
+}
